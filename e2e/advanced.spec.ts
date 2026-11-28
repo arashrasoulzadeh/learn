@@ -601,7 +601,7 @@ test.describe('level four code-first workshops',()=>{
    await page.screenshot({path:'test-results/advanced/'+slug+'-workshop-mobile.png',fullPage:true,animations:'disabled'});
   });
  }
- test('level five retains its existing learning interface',async({page})=>{
+ test('level five does not use level four code workshop',async({page})=>{
   await page.goto('/learn/concepts/system-design/raft/');
   await expect(page.getByRole('region',{name:'کارگاه طراحی با کد'})).toHaveCount(0);
  });
