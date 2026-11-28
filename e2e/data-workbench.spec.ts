@@ -25,7 +25,7 @@ for(const [slug,...outputs] of fixtures){
    await expect(workbench.getByRole('button',{name:'گام قبل'})).toBeDisabled();
    let steps=0;const metrics:string[]=[];
    while(await next.isEnabled()){
-    await next.click();await expect(workbench.locator('tbody tr').first()).toBeVisible();
+    await next.click();await expect(workbench.locator('.database-visual')).toBeVisible();
     metrics.push(await status.locator('code').innerText());
     expect(++steps).toBeLessThan(12);
    }
@@ -40,8 +40,12 @@ for(const [slug,...outputs] of fixtures){
   await page.screenshot({path:'test-results/data/'+slug+'-workbench-desktop.png',animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
-  await workbench.getByRole('button',{name:'بررسی مسیر فنی و سناریوهای تکمیلی ↓'}).click();
+  await expect(lab.locator('.flow-diagram')).toHaveCount(0);
+  await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
   await expect(lab.getByRole('heading',{name:'مسیر فنی و سناریوهای تکمیلی'})).toBeFocused();
+  await lab.getByRole('button',{name:'آزمایش',exact:true}).click();
+  await expect(workbench).toBeVisible();
+  await expect(lab.locator('.flow-diagram')).toHaveCount(0);
   await page.screenshot({path:'test-results/data/'+slug+'-workbench-mobile.png',fullPage:true,animations:'disabled'});
  });
 }

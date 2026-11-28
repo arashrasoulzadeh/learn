@@ -545,7 +545,7 @@ test('five-level picker and cross-level practice links',async({page})=>{
  await page.goto('/learn/concepts/databases/sharding/',{waitUntil:'domcontentloaded'});
  const lab=page.locator('[data-lesson=sharding]');
  await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
- await lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button').last().click();
+ await lab.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
  await lab.locator('.practice-option').nth(1).click();
  await lab.locator('.practice-next').click();
  await expect(page).toHaveURL(/\/design-patterns\/solid\/$/);

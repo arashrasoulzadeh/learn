@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test';
+const slugs=['sql-nosql','database-index','b-tree','transactions-acid','database-locking','connection-pooling','caching','cache-invalidation','replication','sharding'];
+for(const slug of slugs)test(slug+' — short independent database view, optional trace and retained progress',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('/learn/concepts/databases/'+slug+'/');
+ const lab=page.locator('.database-lesson');
+ await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+ await expect(lab).toHaveAttribute('data-view','lab');
+ await expect(lab.locator('.request-experience,.flow-diagram,.request-detail')).toHaveCount(0);
+ const next=lab.getByRole('button',{name:'اجرای گام بعد'});
+ await expect(next).toBeInViewport();
+ await next.click();
+ const cmd=lab.locator('.data-workbench-command code'),saved=await cmd.innerText();
+ await lab.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
+ await expect(lab.getByRole('region',{name:'تمرین کاربردی'})).toBeVisible();
+ await lab.getByRole('button',{name:'آزمایش',exact:true}).click();
+ await expect(cmd).toHaveText(saved);
+ await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
+ await expect(lab.locator('.flow-diagram')).toBeVisible();
+ await lab.getByRole('button',{name:'آزمایش',exact:true}).click();
+ await expect(cmd).toHaveText(saved);
+ await expect(lab.locator('.flow-diagram')).toHaveCount(0);
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
+ await expect(next).toBeVisible();
+});

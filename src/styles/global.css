@@ -613,3 +613,65 @@ html[lang=fa] .request-message pre[dir=rtl]{text-align:start}
 @keyframes learning-delta{0%{background:color-mix(in srgb,var(--accent) 25%,var(--panel))}100%{background:transparent}}
 @media(max-width:480px){.debug-workspace,.architecture-map-pair{grid-template-columns:minmax(0,1fr)}.network-inspector-event{grid-template-columns:17px minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.debug-watch[data-changed=true],.data-workbench-grid td[data-value-changed=true],.architecture-map-side[data-after=true] .architecture-map-node,.workshop-code-line[data-new=true]{animation:none}.design-meter i{transition:none}}
+
+
+/* Database level: one compact work surface, separate optional technical view. */
+.database-lesson{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;flex:1}
+.database-top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.database-mission{display:grid;gap:2px;min-width:0}
+.database-mission b{font:700 12px/1.5 ui-monospace,monospace;color:var(--accent);letter-spacing:.03em}
+.database-mission span{font-size:11px;color:var(--muted)}
+.database-nav,.database-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.database-top button,.database-action-buttons button,.database-conclusion button,.database-practice>button{min-height:40px;padding:7px 10px;font-size:12px;white-space:normal}
+.database-nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--panel2)}
+.database-main[hidden]{display:none}
+.database-main{min-width:0;min-height:0}
+.database-playground{display:grid;gap:12px;max-width:1080px;margin:0 auto;width:100%;padding:clamp(12px,2vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.database-problem h2{margin:0 0 3px;font-size:clamp(20px,2.1vw,28px);line-height:1.55}
+.database-problem p,.database-conclusion p,.database-practice p{font-size:14px;line-height:1.8;margin:0}
+.database-playground .data-workbench-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.database-playground .data-workbench-modes button{min-height:44px;font-size:13px}
+.database-execution{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:12px;min-width:0;align-items:start}
+.database-action-panel,.database-visual{display:grid;gap:8px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.database-step-progress{display:grid;gap:5px;font-size:11px;color:var(--muted)}
+.database-step-progress>div{display:flex;gap:3px}
+.database-step-progress i{height:5px;flex:1;background:var(--line);border-radius:3px}
+.database-step-progress i[data-done=true]{background:var(--accent)}
+.database-playground .data-workbench-command{padding:9px;background:var(--panel)}
+.database-playground .data-workbench-command code{font-size:13px;white-space:pre-wrap}
+.database-action-buttons{display:grid;gap:6px;min-width:0}
+.database-action-buttons>div{display:flex;gap:5px}
+.database-action-buttons>div button{flex:1}
+.database-next{width:100%;min-height:44px!important;font-size:14px!important;overflow-wrap:anywhere}
+.database-result{display:grid;gap:5px;min-width:0;padding:9px 0 0;border-top:1px solid var(--line)}
+.database-result>span,.database-visual .data-workbench-legend{font-size:11px;color:var(--muted)}
+.database-result code{color:var(--accent);font:700 13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;text-align:left}
+.database-result p{font-size:13px;line-height:1.7;margin:0}
+.database-visual h3,.database-conclusion h3{margin:0;font-size:14px}
+.database-visual .data-workbench-grid table{font-size:13px;table-layout:auto}
+.database-visual .data-workbench-grid th,.database-visual .data-workbench-grid td{padding:8px 7px;overflow-wrap:anywhere}
+.database-state-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:6px;min-width:0}
+.database-state-card{display:grid;gap:5px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;min-width:0}
+.database-state-card>b{color:var(--blue);font-size:13px}
+.database-state-card>div{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:5px;min-width:0}
+.database-state-card>div span,.database-state-card small{font-size:10px;color:var(--muted)}
+.database-state-card[data-active=true],.database-state-card[data-delta=true]{border-color:var(--accent)}
+.database-state-card [data-value-changed=true]{color:var(--accent);animation:learning-delta .55s ease-out}
+.database-tree-root{display:grid;justify-items:center;gap:3px;font:12px/1.5 ui-monospace,monospace;color:var(--blue)}
+.database-tree-root code{border:1px solid var(--blue);padding:5px 16px;border-radius:6px}
+.database-tree-root span{letter-spacing:18px;margin-inline-start:18px}
+.database-done{color:var(--accent)}
+.database-conclusion{display:grid;gap:5px;padding:10px;border:1px solid var(--accent);border-radius:8px;background:var(--panel2)}
+.database-conclusion>div{display:flex;gap:6px;flex-wrap:wrap}
+.database-comparison>div{flex:1 1 180px;display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:6px;min-width:0}
+.database-comparison code{font:12px/1.6 ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
+.database-playground .data-workbench-limit summary{min-height:28px}
+.database-playground .data-workbench-limit p{margin:4px 0;font-size:12px;line-height:1.7}
+.database-practice{width:100%;max-width:760px;margin:0 auto;display:grid;gap:10px;background:var(--panel);padding:16px;border-radius:10px;border:1px solid var(--line)}
+.database-practice h2{font-size:20px;margin:0}
+.database-trace{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
+.database-trace>.network-lab{flex:1;min-height:0;height:auto}
+.database-trace .request-experience{flex:1;min-height:0}
+@media(min-width:1000px) and (min-height:740px){.database-lesson[data-view=lab] .database-main,.database-lesson[data-view=practice]{overflow-y:auto;scrollbar-color:var(--line) transparent}.database-lesson[data-view=trace] .database-top{flex-shrink:0}}
+@media(max-width:680px){.database-execution{grid-template-columns:minmax(0,1fr);gap:8px}.database-playground{padding:10px;gap:9px}.database-action-panel,.database-visual{padding:9px}.database-visual{grid-row:1}.database-top{padding:8px;gap:6px}.database-nav,.database-tools{width:100%}.database-nav button{flex:1}.database-tools button{font-size:11px}.database-playground .data-workbench-modes button{font-size:12px}.database-visual .data-workbench-grid th,.database-visual .data-workbench-grid td{padding:6px 5px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.database-state-card [data-value-changed=true]{animation:none}}

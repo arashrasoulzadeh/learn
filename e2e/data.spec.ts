@@ -261,6 +261,8 @@ for(const [slug,scenarios,quizAnswer,practiceAnswer,edge,edgeStage,stateText] of
   await expect(lab).toBeVisible();
   await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(lab.locator('.flow-diagram')).toHaveCount(0);
+  await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
   const graph=lab.locator('.flow-diagram'),state=lab.locator('.protocol-state'),select=lab.getByLabel('سناریو');
   const steps=lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button');
   await expect(graph).toHaveAttribute('data-layout','wide');

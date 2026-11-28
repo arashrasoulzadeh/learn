@@ -60,6 +60,7 @@ test('local database operation has a distinct replay and changed values in the c
  await page.goto('/learn/concepts/databases/transactions-acid/',{waitUntil:'domcontentloaded'});
  const lab=page.locator('[data-lesson=transactions-acid]');
  await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+ await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
  const steps=lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button');
  await steps.last().click();
  await expect(lab.locator('[data-local-step=true]')).toHaveCount(1);
