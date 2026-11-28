@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import NetworkInspector from './NetworkInspector';
 import DeepLab from '../deep/DeepLab';
 import {mainTitles} from '../mainTitles';
 import {usePlayback,LabSelect,LabToolbar,LabTimeline,LabStage,LabMessage,LabNote,LabScreen} from '../LabUI';
@@ -26,12 +27,12 @@ export default function NetworkLab({lesson}:{lesson:NetworkLesson}){
   const activeNodes=stage.route;
   const accent=stage.tone==='error'?'var(--danger)':stage.tone==='success'?'var(--blue)':'var(--accent)';
   return <div className="network-lab" data-lesson={lesson.slug}>
-    <LabScreen graphTitle={mainTitles[lesson.slug]} headingActions={<DeepLab slug={lesson.slug} onOpen={pause}/>} label={lesson.title+' — آموزش تعاملی'}
+    <LabScreen lessonSlug={lesson.slug} graphTitle={mainTitles[lesson.slug]} headingActions={<DeepLab slug={lesson.slug} onOpen={pause}/>} label={lesson.title+' — آموزش تعاملی'}
       toolbar={<LabToolbar playback={playback} count={scenario.steps.length} actions={<><LearningExtras pitfall={lesson.pitfall} takeaway={lesson.takeaway} quiz={lesson.quiz} references={lesson.references} terms={lesson.teaching.terms} fieldExercise={fieldExercises[lesson.slug]} onOpen={pause}/><EdgeCases cases={lesson.scenarios.filter(s=>s.edgeCase).map(s=>({id:s.id,label:s.label,explanation:s.edgeCase!}))} current={scenario.id} onSelect={selectScenario} onOpen={pause}/></>}><LabSelect label="سناریو" value={scenario.id} options={lesson.scenarios.map(s=>({value:s.id,label:s.label}))} onChange={selectScenario}/></LabToolbar>}
       overview={<><div className="network-overview"><strong>{scenario.label}</strong><code dir="ltr">{scenario.example}</code></div>{scenario.prediction&&<div className="backend-prediction" aria-label="سؤال پیش‌بینی"><span>پیش‌بینی کنید</span><p>{scenario.prediction}</p></div>}</>}
       graph={<FlowDiagram nodes={nodes} edges={lesson.edges} activeNodes={activeNodes} route={route} playing={playing} preview={preview} motionVersion={motionVersion} onReplay={replayStep} flightLabels={stage.flightLabels} drop={stage.drop} speed={speed} accent={accent} animationKey={scenario.id+'-'+step+'-'+speed} label={stage.name} caption={stage.name} returnRoute={stage.roundTrip?[...route].reverse():undefined} packetLabel={stage.packet} compactLayout={compactLayout}/>}
       stateView={<ProtocolState showContext={false} kind={lesson.slug} title={lesson.visual.title} labels={lesson.visual.labels} values={stage.state} previousValues={step>0?scenario.steps[step-1]?.state:undefined} context={lesson.visual.context} step={step} tone={stage.tone}/>}
-      graphFooter={<ProtocolExchange phase={stage.short} result={stage.result} example={stage.packet||scenario.example}/>}
+      graphFooter={<><ProtocolExchange phase={stage.short} result={stage.result} example={stage.packet||scenario.example}/><NetworkInspector key={scenario.id+'-'+step} route={(stage.roundTrip?[...stage.route,...stage.route.slice(0,-1).reverse()]:stage.route).map(i=>lesson.actors[i].label)} labels={stage.flightLabels??[stage.packet]} input={stage.input} output={stage.output} drop={stage.drop}/></>}
       stepKey={scenario.id+'-'+step}
       detail={<>
         <LearningGoal goal={lesson.teaching.goal}/>
