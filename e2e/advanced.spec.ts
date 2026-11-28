@@ -479,6 +479,7 @@ for(const [category,slug,quiz,answer,scenarios] of fixtures){
   await page.goto('/learn/concepts/'+category+'/'+slug+'/',{waitUntil:'domcontentloaded'});
   const lab=page.locator('[data-lesson="'+slug+'"]'),graph=lab.locator('.flow-diagram'),state=lab.locator('.protocol-state');
   await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+  await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
   await expect(lab.getByLabel('سناریو').locator('option')).toHaveCount(scenarios.length);
   const steps=lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button');
   for(const [id,count,output] of scenarios){
@@ -559,7 +560,7 @@ test('five-level picker and cross-level practice links',async({page})=>{
  await nav.getByRole('link').nth(9).click();
  const eda=page.locator('[data-lesson=event-driven-architecture]');
  await expect(page.locator('astro-island').filter({has:eda})).not.toHaveAttribute('ssr','');
- await eda.getByRole('navigation',{name:'مراحل درس'}).getByRole('button').last().click();
+ await eda.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
  await eda.locator('.practice-option').nth(0).click();
  await eda.locator('.practice-next').click();
  await expect(page).toHaveURL(/\/system-design\/reverse-proxy\/$/);
@@ -577,18 +578,19 @@ test.describe('level four code-first workshops',()=>{
    const workshop=lab.getByRole('region',{name:'کارگاه طراحی با کد'});
    const ids=slug==='solid'?['srp','ocp','lsp','isp','dip']:[null];
    for(const id of ids){
-    if(id)await lab.getByLabel('سناریو').selectOption(id);
+    if(id)await lab.getByLabel('اصل طراحی').selectOption(id);
     await expect(workshop.locator('pre')).toHaveCount(1);
     const reveal=workshop.getByRole('button',{name:'۴. مقایسه کد و نتیجه'});
     await expect(reveal).toBeDisabled();
     let correctCount=0;
-    for(const choice of await workshop.locator('.workshop-choices button').all()){
-     await choice.click();
+    for(let i=0;i<2;i++){
+     await workshop.locator('.workshop-choices button').nth(i).click();
      await expect(workshop.getByRole('status')).toBeVisible();
      if(await workshop.getByRole('status').getAttribute('data-correct')==='true')correctCount++;
      await reveal.click();
      await expect(workshop.locator('pre')).toHaveCount(2);
      await expect(workshop.locator('.workshop-results code')).toHaveCount(2);
+     if(i===0)await workshop.getByRole('button',{name:'تصمیم دوباره'}).click();
     }
     expect(correctCount).toBe(1);
    }
@@ -597,6 +599,8 @@ test.describe('level four code-first workshops',()=>{
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
    await workshop.getByRole('button',{name:'مشاهدهٔ شبیه‌سازی تکمیلی ↓'}).click();
    await expect(lab.getByRole('heading',{name:'شبیه‌سازی تکمیلی طراحی'})).toBeFocused();
+   await lab.getByRole('button',{name:'کارگاه طراحی',exact:true}).click();
+   await expect(workshop.locator('pre')).toHaveCount(2);
    await workshop.locator('h2').scrollIntoViewIfNeeded();
    await page.screenshot({path:'test-results/advanced/'+slug+'-workshop-mobile.png',fullPage:true,animations:'disabled'});
   });

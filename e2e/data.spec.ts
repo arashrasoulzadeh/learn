@@ -354,7 +354,7 @@ test('JWT continues to level three and the picker opens the current level in ord
  await page.goto('/learn/concepts/software-engineering/jwt/',{waitUntil:'domcontentloaded'});
  const jwt=page.locator('[data-lesson="jwt"]');
  await expect(page.locator('astro-island').filter({has:jwt})).not.toHaveAttribute('ssr','');
- await jwt.getByRole('navigation',{name:'مراحل درس'}).getByRole('button').last().click();
+ await jwt.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
  await jwt.locator('.practice-option').nth(1).click();
  await jwt.locator('.practice-next').click();
  await expect(page).toHaveURL(/\/databases\/sql-nosql\/$/);

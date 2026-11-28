@@ -28,6 +28,7 @@ for(const lesson of curriculum){
     const stateCard=lab.locator('.request-canvas > .protocol-state');
     await expect(stateCard).toBeVisible();
     expect(await stateCard.evaluate(el=>{const box=el.getBoundingClientRect();const panel=el.closest('.request-canvas')!.getBoundingClientRect();return box.top>=panel.top-1&&box.bottom<=panel.bottom+1;})).toBe(true);
+    await lab.locator('.network-stage-technical>summary').click();
     const controls=lab.getByLabel('سناریو');
     await expect(controls.locator('option')).toHaveCount(lesson.cases.length);
     const steps=lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button');

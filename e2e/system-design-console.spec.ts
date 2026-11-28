@@ -36,6 +36,8 @@ for(const [slug,metric,a,b,c,d] of fixtures){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
   await console.getByRole('button',{name:'مشاهدهٔ جزئیات پروتکل و سناریوها ↓'}).click();
   await expect(lab.getByRole('heading',{name:'جزئیات پروتکل و سناریوها'})).toBeFocused();
+  await lab.getByRole('button',{name:'میز کنترل',exact:true}).click();
+  await expect(value(0)).toHaveText(a);
   await console.getByRole('heading',{level:2}).scrollIntoViewIfNeeded();
   await page.screenshot({path:'test-results/advanced/'+slug+'-design-mobile.png',fullPage:true,animations:'disabled'});
  });

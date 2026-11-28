@@ -276,6 +276,7 @@ for(const [slug,scenarios,quizAnswer,practiceAnswer,edge,edgeStage,stateText] of
   await expect(lab).toBeVisible();
   await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
   const graph=lab.locator('.flow-diagram'),state=lab.locator('.protocol-state'),select=lab.getByLabel('سناریو');
   const steps=lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button');
   await expect(graph).toHaveAttribute('data-layout','wide');
@@ -387,6 +388,7 @@ test('process isolation has its own topology and counters independent of threads
  await page.goto('/learn/concepts/software-engineering/process-thread/',{waitUntil:'domcontentloaded'});
  const lab=page.locator('[data-lesson="process-thread"]');
  await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+ await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
  await lab.getByLabel('سناریو').selectOption('isolation');
  const graph=lab.locator('.flow-diagram'),state=lab.locator('.protocol-state');
  const steps=lab.getByRole('navigation',{name:'مراحل درس'}).getByRole('button');
@@ -405,6 +407,8 @@ test('JWT exposes illustrative JWS structure before any trust decision',async({p
  await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4321'?route.continue():route.abort());
  await page.goto('/learn/concepts/software-engineering/jwt/',{waitUntil:'domcontentloaded'});
  const lab=page.locator('[data-lesson="jwt"]');
+ await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+ await lab.getByRole('button',{name:'جزئیات فنی',exact:true}).click();
  await expect(lab.locator('.jwt-parts>span')).toHaveCount(3);
  await expect(lab.locator('.request-message pre').first()).toContainText('not a real signature');
  await expect(lab.locator('.protocol-state')).toContainText('Unchecked');

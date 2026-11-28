@@ -11,7 +11,7 @@ for(const [category,slugs,level,region] of groups){
  test('distinct learning mode '+category,async({page})=>{
   for(const slug of slugs){
    await page.goto('/learn/concepts/'+category+'/'+slug+'/',{waitUntil:'domcontentloaded'});
-   const screen=page.locator(level===3?'.database-lesson':'.request-experience');
+   const screen=page.locator(level===3?'.database-lesson':level===1?'.request-experience':'.focused-lesson');
    await expect(screen).toHaveAttribute('data-learning-level',String(level));
    await expect(screen.getByRole('region',{name:'ماموریت آموزشی'})).toBeVisible();
    await expect(screen.getByRole('region',{name:region})).toBeVisible();
