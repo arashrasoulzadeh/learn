@@ -16,8 +16,8 @@ export default function ArchitectureWorkshop({workshop:w,mapId,onSimulation,onPr
     <button type="button" className="primary workshop-reveal" disabled={selected===null} aria-expanded={revealed} onClick={()=>setRevealed(true)}>۴. مقایسه کد و نتیجه</button></div>}
   </div>
   {revealed&&<div className="workshop-comparison">
-   <div className="workshop-results"><div><strong>قبل</strong><code dir="ltr">{w.resultBefore}</code></div><div><strong>بعد</strong><code dir="ltr">{w.resultAfter}</code></div></div>
-   <p>{w.why}</p><ArchitectureMap id={mapId}/>
+   <div className="workshop-feedback" role="status" data-correct={correct}><strong>{correct?'انتخاب درست بود':'این انتخاب نیاز به اصلاح داشت'}</strong>{!correct&&<p>{w.wrong}</p>}</div><div className="workshop-results"><div><strong>قبل</strong><code dir="ltr">{w.resultBefore}</code></div><div><strong>بعد</strong><code dir="ltr">{w.resultAfter}</code></div></div>
+   <small>خروجی مورد انتظار؛ اجرای واقعی کد نیست.</small><p>{w.why}</p><ArchitectureMap id={mapId}/>
    <details className="workshop-tradeoff"><summary>محدودیت‌ها و هزینهٔ این انتخاب</summary><p>{w.tradeoff}</p><small>کد نمونه و خروجی مورد انتظار هستند؛ در مرورگر کد اجرا نمی‌شود.</small></details>
    <div className="workshop-studio-actions"><button type="button" className="secondary" onClick={()=>{setSelected(null);setRevealed(false);}}>تصمیم دوباره</button>{onPractice&&<button type="button" className="primary" onClick={onPractice}>تمرین کوتاه ←</button>}</div>
   </div>}

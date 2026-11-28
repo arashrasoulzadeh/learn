@@ -17,6 +17,7 @@ test('Persian HTTP lesson opens directly and all stages and scenarios work',asyn
   await expect(steps).toHaveCount(9);
   // Astro removes ssr once the React island has hydrated.
   await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+  await lab.locator('.network-stage-technical>summary').click();
   for(let i=0;i<9;i++){
     await steps.nth(i).click();
     await expect(steps.nth(i)).toHaveAttribute('aria-current','step');
@@ -222,6 +223,7 @@ test('HTTP tailored state follows connection and response lifecycle',async({page
   await page.goto('/learn/',{waitUntil:'domcontentloaded'});
   const lab=page.getByRole('region',{name:'آموزش تعاملی درخواست HTTP'});
   await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
+  await lab.locator('.network-stage-technical>summary').click();
   const state=lab.locator('.protocol-state');
   await expect(state).toContainText('Not sent');
   const steps=lab.getByRole('navigation',{name:'مراحل درخواست'}).getByRole('button');

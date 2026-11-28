@@ -686,7 +686,7 @@ html[lang=fa] .request-message pre[dir=rtl]{text-align:start}
 .focused-primary[hidden]{display:none}
 .focused-primary>.story-mission{padding:7px 10px;gap:2px}
 .focused-primary>.story-mission p{font-size:13px}
-.focused-primary>.story-mission details{display:none}
+.focused-primary>.story-mission details summary{min-height:20px}
 .focused-scenario{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 10px;min-width:0}
 .focused-scenario label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;min-width:0}
 .focused-scenario select{max-width:100%;min-width:0;font-size:12px;min-height:36px}
