@@ -182,12 +182,12 @@ test('HTTP lesson knowledge check and references',async({page})=>{
   await lab.locator('.network-extra summary').filter({hasText:'سنجش یادگیری'}).click();
   for(const wrong of [0,1,2].filter(i=>i!==1)){
     await lab.locator('.quiz-option').nth(wrong).click();
-    await expect(lab.getByRole('status')).toContainText('درست نیست');
-    await expect(lab.getByRole('status').locator('p')).not.toBeEmpty();
+    await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status')).toContainText('درست نیست');
+    await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status').locator('p')).not.toBeEmpty();
     await expect(lab.locator('.quiz-option').nth(wrong)).toHaveAttribute('aria-pressed','true');
   }
   await lab.locator('.quiz-option').nth(1).click();
-  await expect(lab.getByRole('status')).toContainText('درست است');
+  await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status')).toContainText('درست است');
   await lab.locator('.network-extra summary').filter({hasText:'منابع بیشتر'}).click();
   await expect(lab.locator('.network-extra a')).toHaveCount(2);
 });

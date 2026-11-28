@@ -89,12 +89,12 @@ for(const lesson of curriculum){
     await expect(options).toHaveCount(3);
     for(const wrong of [0,1,2].filter(i=>i!==lesson.correct)){
       await lab.locator('.quiz-option').nth(wrong).click();
-      await expect(lab.getByRole('status')).toContainText('درست نیست');
-      await expect(lab.getByRole('status').locator('p')).not.toBeEmpty();
+      await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status')).toContainText('درست نیست');
+      await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status').locator('p')).not.toBeEmpty();
       await expect(lab.locator('.quiz-option').nth(wrong)).toHaveAttribute('aria-pressed','true');
     }
     await options.nth(lesson.correct).click();
-    await expect(lab.getByRole('status')).toContainText('درست است');
+    await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status')).toContainText('درست است');
     await lab.locator('.network-extra summary').filter({hasText:'تمرین عملی خارج از شبیه‌سازی'}).click();
     await expect(lab.locator('.field-exercise p').first()).not.toBeEmpty();
     await expect(lab.locator('.field-exercise small')).not.toBeEmpty();
