@@ -244,9 +244,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "Singleton معمولی چه محدوده‌ای دارد؟",
     [
-      "کل اینترنت",
+      "کل خوشهٔ توزیع‌شده با همان نام کلاس",
       "provider/process مشخص",
-      "تمام DBها"
+      "همهٔ فرایندهای یک میزبان با همان تعریف کلاس"
     ],
     1,
     "هر provider یا process می‌تواند نمونه مستقل داشته باشد."
@@ -254,8 +254,8 @@ export const {lesson,deep}=author({
   "practice": [
     "دو replica باید فقط یک job را ثبت کنند؛ singleton محلی کافی است؟",
     [
-      "بله",
-      "با static کافی است",
+      "بله؛ یک singleton در هر replica از تکرار بین replicaها جلوگیری می‌کند",
+      "با static در هر فرایند، وضعیت همه replicaها مشترک می‌شود",
       "خیر؛ هماهنگی/قید مشترک لازم است"
     ],
     2,

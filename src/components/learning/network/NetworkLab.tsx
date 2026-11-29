@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import NetworkInspector from './NetworkInspector';
+import PredictionPrompt from '../PredictionPrompt';
 import DeepLab from '../deep/DeepLab';
 import {mainTitles} from '../mainTitles';
 import {usePlayback,LabSelect,LabToolbar,LabTimeline,LabStage,LabMessage,LabNote,LabScreen} from '../LabUI';
@@ -40,6 +41,7 @@ export default function NetworkLab({lesson}:{lesson:NetworkLesson}){
         <LabMessage title="نتیجهٔ مرحله" content={stage.output||undefined} waiting="در انتظار نتیجه…" tone={stage.tone}/></>} context={lesson.visual.context} diagnostic={stage.diagnostic} name={stage.name} label={stage.short} explanation={stage.explanation} route={(stage.roundTrip?[...stage.route,...stage.route.slice(0,-1).reverse()]:stage.route).map(i=>lesson.actors[i].label)} result={stage.result} next={scenario.steps[step+1]?.name}>{stage.detail}</LabStage><NetworkInspector key={scenario.id+'-'+step} route={(stage.roundTrip?[...stage.route,...stage.route.slice(0,-1).reverse()]:stage.route).map(i=>lesson.actors[i].label)} labels={stage.flightLabels??[stage.packet]} input={stage.input} output={stage.output} drop={stage.drop}/>
         
         
+        {scenario.steps[step+1]&&<PredictionPrompt key={scenario.id+'-predict-'+step} question={'پس از «'+scenario.steps[step+1].name+'» چه نتیجه‌ای انتظار دارید؟'} answer={scenario.steps[step+1].output||scenario.steps[step+1].result} code/>}
         {step===scenario.steps.length-1&&<PracticeCheck key={scenario.id} practice={lesson.teaching.practice} nextLesson={fieldExercises[lesson.slug]?.next}/>}
         <LabNote>{lesson.description}</LabNote>
       </>}

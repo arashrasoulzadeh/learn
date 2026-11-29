@@ -250,9 +250,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "در OPEN چه می‌شود؟",
     [
-      "همه تماس‌ها retry می‌شوند",
+      "تمام تماس‌ها با retry فوری به dependency می‌رسند",
       "تماس وابستگی رد سریع می‌شود",
-      "DB reset می‌شود"
+      "تمام تماس‌ها تا بازیابی dependency در صف نامحدود منتظر می‌مانند"
     ],
     1,
     "Open از بار روی dependency کم می‌کند."
@@ -260,9 +260,9 @@ export const {lesson,deep}=author({
   "practice": [
     "اگر probe در Half-open شکست بخورد؟",
     [
-      "همه تماس‌ها آزاد",
+      "بازگشت به Closed چون probe حداقل اجرا شده است",
       "بازگشت به Open و cooldown",
-      "حذف deadline"
+      "ماندن در Half-open با آزاد کردن هم‌زمان تمام ترافیک"
     ],
     1,
     "بازیابی تأیید نشده است."

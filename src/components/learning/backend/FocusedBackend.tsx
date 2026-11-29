@@ -35,7 +35,7 @@ export default function FocusedBackend({lesson,trace}:{lesson:BackendLesson;trac
    {workshop&&<>{lesson.slug==='solid'&&<div className="focused-scenario"><LabSelect label="اصل طراحی" value={id} options={lesson.scenarios.map(s=>({value:s.id,label:s.label}))} onChange={select}/></div>}<ArchitectureWorkshop key={lesson.slug==='solid'?id:lesson.slug} mapId={lesson.slug==='solid'?lesson.slug+':'+id:lesson.slug} workshop={workshop} onSimulation={()=>move('trace')} onPractice={()=>move('practice')}/></>}
    {design&&<SystemDesignConsole design={design} onTrace={()=>move('trace')} onPractice={()=>move('practice')}/>}
   </div>
-  {view==='practice'&&<section className="focused-practice"><h2 ref={heading} tabIndex={-1}>تمرین و مرور</h2><p>{lesson.takeaway}</p><PracticeCheck practice={lesson.teaching.practice} nextLesson={lesson.field.next}/><button type="button" className="secondary" onClick={()=>move('primary')}>بازگشت به {title}</button></section>}
+  {view==='practice'&&<section className="focused-practice"><h2 ref={heading} tabIndex={-1}>تمرین و مرور</h2><PracticeCheck practice={lesson.teaching.practice} nextLesson={lesson.field.next}/><button type="button" className="secondary" onClick={()=>move('primary')}>بازگشت به {title}</button></section>}
   {view==='trace'&&<div className="focused-trace"><h2 ref={heading} tabIndex={-1}>{traceTitle}</h2>{trace}</div>}
  </div>;
 }

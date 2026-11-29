@@ -1,4 +1,5 @@
 import {faNumber} from '../LabUI';
+import PredictionPrompt from '../PredictionPrompt';
 import type {BackendScenario} from './types';
 const views:Record<string,string>={
  'process-thread':'Threads / shared memory','stack-heap':'Call stack / heap','event-loop':'Event loop / queues','async-await':'Promise / continuation',
@@ -28,6 +29,7 @@ export default function BackendDebugger({slug,scenario,step,labels,jump}:{slug:s
    </div>
   </div>
   <div className="debug-output" role="status"><span>خروجی عملیات {faNumber(step+1)}</span><code dir="ltr">{current.output}</code><p>{current.detail}</p><details><summary>علت و نکتهٔ فنی</summary><p>{current.explanation}</p><p>{current.diagnostic}</p></details></div>
+  {scenario.steps[step+1]&&<PredictionPrompt key={scenario.id+"-predict-"+step} question={"اگر عملیات بعدی اجرا شود، خروجی یا وضعیت چه تغییری می‌کند؟\n"+scenario.steps[step+1].input} answer={scenario.steps[step+1].output} code/>}
   <div className="debug-actions"><button type="button" className="secondary" disabled={step===0} onClick={()=>jump(step-1)}>گام قبلی دیباگر</button><button type="button" className="primary" disabled={step===scenario.steps.length-1} onClick={()=>jump(step+1)}>گام بعدی دیباگر</button></div>
  </section>;
 }

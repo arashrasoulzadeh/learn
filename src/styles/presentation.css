@@ -1,0 +1,20 @@
+/* Opt-in projection layout. Keep every activity and navigation reachable. */
+html[data-presentation=true] .learning-screen{height:auto;min-height:100dvh;overflow:visible}
+html[data-presentation=true] .learning-content,
+html[data-presentation=true] .request-experience{height:auto;min-height:0;overflow:visible}
+html[data-presentation=true] .learning-title h1{font-size:clamp(25px,3vw,44px)}
+html[data-presentation=true] :is(.request-canvas,.focused-primary,.database-main,.focused-practice,.database-practice){max-height:none;overflow:visible}
+html[data-presentation=true] :is(.request-detail,.debug-output,.database-result,.workshop-change,.design-console-decision){font-size:clamp(16px,1.3vw,22px);line-height:1.75}
+html[data-presentation=true] :is(.request-detail,.debug-output,.database-result,.workshop-change,.design-console-decision) p{font-size:inherit}
+html[data-presentation=true] :is(.practice-option,.network-extra .quiz-option,.quiz-option,.workshop-choices button){font-size:clamp(16px,1.4vw,22px);min-height:44px}
+html[data-presentation=true] :is(.practice-check h3,.assessment h3){font-size:clamp(19px,1.8vw,28px)}
+html[data-presentation=true] :is(.debug-source code,.debug-watch code,.database-action-panel code,.database-visual td,.database-state-card strong,.workshop-code pre,.design-metric dd){font-size:clamp(15px,1.25vw,21px)}
+html[data-presentation=true] .learning-content :is(.lesson-goal,.request-note){font-size:15px}
+html[data-presentation=true] .request-canvas .flow-diagram{max-height:55vh}
+html[data-presentation=true] .practice-option[aria-pressed=true],
+html[data-presentation=true] .quiz-option[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+.assessment-reveal,.assessment-reset{display:block;margin-block-start:10px}
+.quiz-option[data-result=correct]{border-color:var(--accent)}
+.quiz-option[data-result=retry]{border-color:var(--danger)}
+@media(max-width:600px){html[data-presentation=true] .request-canvas .flow-diagram{max-height:none}}
+@media(prefers-reduced-motion:reduce){html[data-presentation=true]{scroll-behavior:auto}}

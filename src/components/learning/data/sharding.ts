@@ -316,9 +316,9 @@ const lesson = {
   "quiz": {
     "question": "تفاوت اصلی shard با replica در این مدل چیست؟",
     "options": [
-      "هر دو همیشه کپی کامل‌اند",
+      "هر دو همیشه کپی کامل داده را نگه می‌دارند",
       "shard بخش متفاوت داده دارد؛ replica کپی دارد",
-      "shard فقط cache است"
+      "shard داده را تکثیر و replica داده را تقسیم می‌کند"
     ],
     "correct": 1,
     "explanation": "sharding داده را تقسیم می‌کند؛ replication داده را تکثیر می‌کند."

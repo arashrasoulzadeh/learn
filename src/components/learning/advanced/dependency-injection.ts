@@ -247,11 +247,11 @@ export const {lesson,deep}=author({
   "pitfall": "DI با DIP یکی نیست؛ service locator وابستگی واقعی را پنهان می‌کند.",
   "takeaway": "constructor injection و عمر سازگار، طراحی را قابل آزمون می‌کند.",
   "quiz": [
-    "کدام lifetime برای state درخواست مناسب است؟",
+    "در DI با scope به‌ازای هر درخواست، کدام lifetime برای یک state مشترک در همان درخواست مناسب است؟",
     [
-      "Singleton",
-      "Scoped",
-      "Global static"
+      "Singleton برای تمام درخواست‌ها",
+      "Scoped در scope هر درخواست",
+      "Transient تازه در هر بار resolve حتی در همان درخواست"
     ],
     1,
     "scope مالک state و cleanup درخواست است."
@@ -259,9 +259,9 @@ export const {lesson,deep}=author({
   "practice": [
     "یک background worker بلندعمر نیاز به DbContext دارد؛ چه کنید؟",
     [
-      "یک DbContext سراسری",
+      "یک DbContext با طول عمر worker و استفاده برای همه jobها",
       "برای هر کار scope جدید بسازید",
-      "از dispose صرف‌نظر کنید"
+      "ساخت scope هنگام startup و reuse تا زمان shutdown"
     ],
     1,
     "عمر وابستگی با واحد کار تنظیم می‌شود."

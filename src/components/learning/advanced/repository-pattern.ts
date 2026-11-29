@@ -249,9 +249,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "repository خوب چه چیزی برمی‌گرداند؟",
     [
-      "همیشه SQL cursor",
+      "ORM cursor به‌عنوان قرارداد اجباری در تمام لایه‌ها",
       "قرارداد مناسب دامنه یا projection",
-      "همیشه HTTP"
+      "همیشه aggregate کامل حتی برای یک نمایش ساده"
     ],
     1,
     "نوع خروجی تابع نیاز مصرف‌کننده است."
@@ -259,9 +259,9 @@ export const {lesson,deep}=author({
   "practice": [
     "دو repository در یک انتقال پول استفاده می‌شوند؛ هر کدام جدا commit کنند؟",
     [
-      "بله",
+      "هر repository جداگانه commit کند و به retry تکیه شود",
       "نه؛ واحد کار مشترک",
-      "فقط با cache"
+      "ابتدا commit اول و سپس بررسی موجودی در repository دوم"
     ],
     1,
     "atomicity به مرز تراکنش مشترک نیاز دارد."

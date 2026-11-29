@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/presentation.css';
+import '../styles/learning-interactions.css';
 import LearningHeader from '../components/learning/LearningHeader.astro';
 import { renderLesson, lessonUrl, type Lesson } from '../lib/content';
 const { lesson, isHome = false } = Astro.props as { lesson: Lesson; isHome?: boolean };

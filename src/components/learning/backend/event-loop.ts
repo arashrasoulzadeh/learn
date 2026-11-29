@@ -62,11 +62,11 @@ const lesson = {
       ]
     ],
     "practice": {
-      "question": "console.log(1)، سپس setTimeout(()=>log(2),0)، سپس Promise.resolve().then(()=>log(3)) و log(4) اجرا می‌شوند. ترتیب مدل مرورگر؟",
+      "question": "در مدل مرورگر، این کد اجرا می‌شود: console.log(1); setTimeout(()=>console.log(2),0); Promise.resolve().then(()=>console.log(3)); console.log(4); ترتیب خروجی چیست؟",
       "options": [
         "1,2,3,4",
         "1,4,3,2",
-        "1,3,4,2"
+        "1,4,2,3"
       ],
       "correct": 1,
       "explanation": "کد همگام ۱ و ۴، سپس microtask عدد ۳، سپس task تایمر عدد ۲.",
@@ -365,7 +365,7 @@ const lesson = {
     "options": [
       "بخش همگام جاری",
       "task تایمر بعدی پس از پایان task جاری",
-      "هر عملیات قبلی CPU"
+      "callback همگام دیگری که در همان call stack فراخوانی می‌شود"
     ],
     "correct": 1,
     "explanation": "در checkpoint microtaskها قبل از task بعدی تخلیه می‌شوند."

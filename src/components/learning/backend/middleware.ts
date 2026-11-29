@@ -73,9 +73,9 @@ const lesson = {
     "practice": {
       "question": "Middleware بیرونی log می‌کند و await next() دارد، سپس دوباره log می‌کند. اگر middleware احراز هویت درخواست را رد کند، چه اتفاقی می‌افتد؟",
       "options": [
-        "handler حتماً اجرا می‌شود",
+        "handler بعد از logger اجرا می‌شود چون next همیشه به انتهای زنجیره می‌رسد",
         "کد بعد از await next در logger در صورت بازگشت عادی اجرا می‌شود، اما handler اجرا نمی‌شود",
-        "logger همیشه حذف می‌شود"
+        "کد پس از next در logger همواره حذف می‌شود"
       ],
       "correct": 1,
       "explanation": "رد درخواست با یک پاسخ عادی، زنجیرهٔ داخلی را متوقف می‌کند اما کنترل به logger بیرونی برمی‌گردد.",
@@ -384,8 +384,8 @@ const lesson = {
     "question": "اگر لایهٔ auth بدون فراخواندن next پاسخ دهد، handler چه می‌شود؟",
     "options": [
       "اجرا نمی‌شود",
-      "دو بار اجرا می‌شود",
-      "فقط در TCP اجرا می‌شود"
+      "اجرا می‌شود چون پاسخ middleware فقط نتیجهٔ handler را عوض می‌کند",
+      "اجرا می‌شود مگر middleware حتماً exception پرتاب کند"
     ],
     "correct": 0,
     "explanation": "کنترل به لایهٔ بعدی منتقل نشده است."

@@ -241,11 +241,11 @@ export const {lesson,deep}=author({
   "pitfall": "Observer در حافظه با event bus پایدار و delivery تضمین‌شده یکی نیست.",
   "takeaway": "عمر اشتراک و سیاست خطا بخش اصلی قرارداد است.",
   "quiz": [
-    "unsubscribe برای چیست؟",
+    "در یک publisher، unsubscribe چه اثری دارد؟",
     [
-      "تغییر TCP",
+      "جلوگیری از اجرای callbackی که قبلاً آغاز شده است",
       "قطع اشتراک آینده و مسیر retention",
-      "ذخیره DB"
+      "حذف قطعی هر شیء مرتبط حتی اگر ارجاع دیگری داشته باشد"
     ],
     1,
     "حذف callback اعلان بعدی را متوقف می‌کند."
@@ -253,8 +253,8 @@ export const {lesson,deep}=author({
   "practice": [
     "یک observer خراب نباید مانع دیگری شود؛ چه کنید؟",
     [
-      "همه exceptionها را swallow کنید",
-      "همه را singleton کنید",
+      "ثبت خطا و متوقف کردن dispatch باقی subscriberها",
+      "retry کل dispatch بدون توجه به اثر subscriberهای موفق",
       "سیاست isolation و ثبت شکست هر callback"
     ],
     2,

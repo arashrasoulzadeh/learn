@@ -248,9 +248,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "Factory Method کلاسیک چه می‌کند؟",
     [
-      "تضمین یک نمونه",
+      "تمرکز ساخت در یک تابع ثابت بدون امکان override",
       "واگذاری انتخاب محصول به subclass creator",
-      "ارسال رویداد"
+      "انتخاب کل خانواده محصولات مرتبط با یک قرارداد"
     ],
     1,
     "creator نقطه override ساخت دارد."
@@ -259,8 +259,8 @@ export const {lesson,deep}=author({
     "UI به button و dialog هم‌خانواده نیاز دارد؛ کدام مناسب‌تر است؟",
     [
       "Abstract Factory",
-      "Singleton",
-      "Observer"
+      "Factory Method برای یک نوع محصول مستقل",
+      "Strategy برای الگوریتم رفتار محصول"
     ],
     0,
     "یک factory خانواده محصولات سازگار می‌سازد."

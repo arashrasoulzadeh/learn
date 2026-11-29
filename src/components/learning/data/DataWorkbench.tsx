@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {faNumber} from '../LabUI';
 import type {Experiment,Frame} from './experiments';
 import DataVisual from './DataVisual';
+import PredictionPrompt from '../PredictionPrompt';
 const operation=(s:string)=>{
  if(s.startsWith('UPDATE accounts'))return s.includes('-30')?'برداشت ۳۰ از A':'واریز ۳۰ به B';
  if(s==='COMMIT;')return 'ثبت تراکنش';
@@ -41,6 +42,7 @@ export default function DataWorkbench({slug,experiment:e,onPractice}:{slug:strin
     <div className="database-action-buttons"><button type="button" className="primary database-next" aria-label="اجرای گام بعد" disabled={last} onClick={advance}>{last?'آزمایش کامل شد':operation(frames[step+1].command)} {!last&&<span aria-hidden="true">←</span>}</button>
      <div><button type="button" className="secondary" disabled={step===0} onClick={()=>setStep(s=>Math.max(0,s-1))}>گام قبل</button><button type="button" className="secondary" onClick={()=>{setStep(0);setCompare(false);}}>از نو</button></div>
     </div>
+    {!last&&<PredictionPrompt key={choice+"-predict-"+step} question={"پس از عملیات «"+operation(frames[step+1].command)+"» چه نتیجه‌ای در داده یا شاخص آزمایش انتظار دارید؟"} answer={frames[step+1].metric+"\n"+frames[step+1].note}/>}
     <div className="database-result" role="status"><span>چه اتفاقی افتاد؟</span><code dir="ltr">{frame.metric}</code><p>{frame.note}</p></div>
    </div>
    <DataVisual slug={slug} frame={frame} previous={previous} step={step}/>

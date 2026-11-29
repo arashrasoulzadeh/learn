@@ -249,8 +249,8 @@ export const {lesson,deep}=author({
     "Age کمتر از max-age معمولاً چیست؟",
     [
       "freshness معتبر با فرض سایر قواعد",
-      "نسخه حتماً جدیدترین",
-      "TLS خاموش"
+      "محتوا الزاماً آخرین نسخه origin است",
+      "ورودی stale است و باید در هر درخواست validate شود"
     ],
     0,
     "fresh بودن با latest بودن متفاوت است."
@@ -258,9 +258,9 @@ export const {lesson,deep}=author({
   "practice": [
     "محتوای profile دو کاربر متفاوت؛ policy امن‌تر؟",
     [
-      "کش فقط path",
+      "کش مشترک با کلید فقط path",
       "عدم ذخیره shared cache و بررسی policy",
-      "TTL طولانی"
+      "کش مشترک همه کاربران با TTL کوتاه بدون تفکیک هویت"
     ],
     1,
     "داده شخصی نباید میان هویت‌ها reuse شود."

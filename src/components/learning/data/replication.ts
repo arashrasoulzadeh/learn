@@ -64,8 +64,8 @@ const lesson = {
       "question": "primary نوشتن شمارهٔ ۱۰۲ را تأیید کرده ولی replica فقط تا ۱۰۱ replay کرده. خواندن فوری از replica چه می‌تواند ببیند؟",
       "options": [
         "نسخهٔ قبلی",
-        "حتماً ۱۰۲",
-        "همیشه خطای DNS"
+        "حتماً ۱۰۲ چون primary آن را ACK کرده",
+        "خواندن الزاماً تا replay شمارهٔ ۱۰۲ مسدود می‌شود"
       ],
       "correct": 0,
       "explanation": "در تکثیر غیرهمگام تأیید primary به معنی replay در replica نیست.",
@@ -311,8 +311,8 @@ const lesson = {
     "question": "آیا replica غیرهمگام لزوماً آخرین commit را بلافاصله دارد؟",
     "options": [
       "خیر",
-      "بله همیشه",
-      "فقط با TTL"
+      "بله؛ ACK اولیه همیشه پس از replay همهٔ replicaهاست",
+      "بله، اگر replica فعال و ارتباط برقرار باشد"
     ],
     "correct": 0,
     "explanation": "تأیید primary و replay replica رویدادهای جدا هستند."

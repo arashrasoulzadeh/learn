@@ -247,9 +247,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "جهت import در قانون dependency؟",
     [
-      "از core به SQL",
+      "از use case به implementation پایگاه داده",
       "به سمت هسته",
-      "به سمت UI"
+      "از دامنه به adapterهای UI و زیرساخت"
     ],
     1,
     "جزئیات به abstraction داخلی وابسته‌اند."
@@ -257,9 +257,9 @@ export const {lesson,deep}=author({
   "practice": [
     "use case به ORM entity وابسته است؛ چه کنید؟",
     [
-      "اضافه کردن controller",
+      "انتقال ORM entity به هسته بدون تغییر نوع",
       "تعریف نوع دامنه و mapping در adapter",
-      "کپی DB"
+      "تعریف interface در لایه ORM و import آن در هسته"
     ],
     1,
     "مرز نوع و port را داخلی کنید."

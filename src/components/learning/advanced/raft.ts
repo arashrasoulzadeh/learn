@@ -289,7 +289,7 @@ export const {lesson,deep}=author({
     [
       "۱",
       "۲",
-      "۳ همیشه"
+      "۳"
     ],
     1,
     "اکثریت floor(3/2)+1=2 است."
@@ -298,8 +298,8 @@ export const {lesson,deep}=author({
     "A رهبر قدیمی و isolated، B/C رهبر term بالاتر دارند؛ A می‌تواند entry تازه را committed اعلام کند؟",
     [
       "خیر؛ اکثریت ندارد",
-      "بله چون قبلاً leader بود",
-      "بله اگر append محلی کرد"
+      "بله چون term هنگام انتخاب اولیه معتبر بود",
+      "بله اگر entry را روی دیسک محلی persist کند"
     ],
     0,
     "مالکیت term قدیمی و append محلی کافی نیست."

@@ -257,9 +257,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "C در CAP به چه معناست؟",
     [
-      "قیدهای SQL",
+      "سازگاری قیود تراکنش در ACID",
       "Linearizability",
-      "Cache hit"
+      "Eventual consistency"
     ],
     1,
     "هر عملیات باید در ترتیبی سازگار با زمان واقعی قابل تصور باشد."
@@ -268,8 +268,8 @@ export const {lesson,deep}=author({
     "بعد از ACK write=1، B جدا شده و 0 برمی‌گرداند؛ کدام تضمین شکسته؟",
     [
       "Linearizability",
-      "Partition تحمل شده نیست",
-      "هیچ"
+      "Availability چون B پاسخ داده است",
+      "هیچ؛ ACK نوشتن با خواندن بعدی ارتباط ندارد"
     ],
     0,
     "خواندن بعد از write کامل‌شده مقدار قبلی دیده."

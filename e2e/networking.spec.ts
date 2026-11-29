@@ -89,12 +89,12 @@ for(const lesson of curriculum){
     const options=lab.locator('.quiz-option');
     await expect(options).toHaveCount(3);
     for(const wrong of [0,1,2].filter(i=>i!==lesson.correct)){
-      await lab.locator('.quiz-option').nth(wrong).click();
+      await lab.locator(`.quiz-option[data-option-index="${wrong}"]`).click();
       await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status')).toContainText('درست نیست');
       await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status').locator('p')).not.toBeEmpty();
-      await expect(lab.locator('.quiz-option').nth(wrong)).toHaveAttribute('aria-pressed','true');
+      await expect(lab.locator(`.quiz-option[data-option-index="${wrong}"]`)).toHaveAttribute('aria-pressed','true');
     }
-    await options.nth(lesson.correct).click();
+    await lab.locator(`.quiz-option[data-option-index="${lesson.correct}"]`).click();
     await expect(lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'}).getByRole('status')).toContainText('درست است');
     await lab.locator('.network-extra summary').filter({hasText:'تمرین عملی خارج از شبیه‌سازی'}).click();
     await expect(lab.locator('.field-exercise p').first()).not.toBeEmpty();
@@ -164,12 +164,12 @@ for(const lesson of curriculum){
     await expect(practice).toBeFocused();
     const answer=practiceAnswers[lesson.slug];
     for(const wrong of [0,1,2].filter(i=>i!==answer)){
-      await practice.locator('.practice-option').nth(wrong).click();
+      await practice.locator(`.practice-option[data-option-index="${wrong}"]`).click();
       await expect(practice.locator('.practice-feedback')).toHaveAttribute('data-correct','false');
       await expect(practice.locator('.practice-feedback p')).not.toBeEmpty();
       await expect(practice.locator('.practice-next')).toHaveCount(0);
     }
-    await practice.locator('.practice-option').nth(answer).click();
+    await practice.locator(`.practice-option[data-option-index="${answer}"]`).click();
     await expect(practice.locator('.practice-feedback')).toHaveAttribute('data-correct','true');
     await expect(practice.locator('.practice-feedback p').first()).not.toBeEmpty();
     const index=curriculum.findIndex(item=>item.slug===lesson.slug);

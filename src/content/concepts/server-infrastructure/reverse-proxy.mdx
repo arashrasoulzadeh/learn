@@ -75,9 +75,9 @@ P99 لبه، خطاهای اتصال upstream، توزیع status، تعداد �
 
 ## سنجش یادگیری
 
-<Quiz client:visible question="برای انتخاب مسیر API در GET /api/orders پراکسی مسیرمحور به چه اطلاعاتی نیاز دارد؟" options={["Path و در برخی پیکربندی‌ها Host","گذرواژه پایگاه داده","قیمت نهایی سفارش","اندازه صفحه مرورگر"]} correct={0} explanation="مسیریابی از metadata مانند Host و Path استفاده می‌کند؛ محاسبات دامنه وظیفه سرویس است." />
+<Quiz client:visible question="برای انتخاب مسیر API در GET /api/orders پراکسی مسیرمحور به چه اطلاعاتی نیاز دارد؟" options={["Path و در برخی پیکربندی‌ها Host","فقط IP کلاینت و بدون path","فقط شناسه نشست بدون خواندن path","فقط زمان پاسخ upstream در درخواست‌های قبلی"]} correct={0} explanation="مسیریابی از metadata مانند Host و Path استفاده می‌کند؛ محاسبات دامنه وظیفه سرویس است." />
 
-<Quiz client:visible question="مسیر /api درست است ولی اتصال به API :8080 برقرار نمی‌شود. نتیجه معمول در لبه چیست؟" options={["502 Bad Gateway","201 Created","304 Not Modified","DNS MX response"]} correct={0} explanation="502 می‌تواند نشان دهد پراکسی نتوانسته پاسخ معتبر upstream بگیرد." />
+<Quiz client:visible question="مسیر /api درست است ولی اتصال به API :8080 فوراً رد می‌شود. نتیجه معمول در لبه چیست؟" options={["502 Bad Gateway","504 Gateway Timeout حتی در صورت رد فوری اتصال","404 Not Found چون upstream قابل دسترسی نیست","503 Service Unavailable صادرشده توسط خود API قطع‌شده"]} correct={0} explanation="502 می‌تواند نشان دهد پراکسی نتوانسته پاسخ معتبر upstream بگیرد." />
 
 ## جمع‌بندی
 

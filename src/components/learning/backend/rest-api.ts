@@ -66,7 +66,7 @@ const lesson = {
       "options": [
         "200 و بازنویسی اجباری",
         "412 Precondition Failed",
-        "301"
+        "304 Not Modified"
       ],
       "correct": 1,
       "explanation": "شرط If-Match با ETag فعلی تطبیق ندارد؛ سرور نباید تغییر را اعمال کند.",
@@ -346,8 +346,8 @@ const lesson = {
     "question": "کدام سرآیند برای اجرای درخواست تنها در صورت تطابق ETag استفاده می‌شود؟",
     "options": [
       "If-Match",
-      "Accept-Language",
-      "Content-Length"
+      "If-None-Match",
+      "If-Modified-Since"
     ],
     "correct": 0,
     "explanation": "If-Match شرط تطابق validator نمایش را بیان می‌کند."

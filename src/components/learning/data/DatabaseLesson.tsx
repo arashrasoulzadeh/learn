@@ -24,7 +24,7 @@ export default function DatabaseLesson({lesson,experiment,trace}:{lesson:Backend
    {view!=='trace'&&<div className="database-tools"><LearningExtras pitfall={lesson.pitfall} takeaway={lesson.takeaway} quiz={lesson.quiz} references={lesson.references} terms={lesson.teaching.terms} fieldExercise={lesson.field}/><DeepLab slug={lesson.slug} onOpen={()=>{}}/></div>}
   </header>
   <div className="database-main" hidden={view!=='lab'}><DataWorkbench slug={lesson.slug} experiment={experiment} onPractice={()=>move('practice')}/></div>
-  {view==='practice'&&<section className="database-practice"><h2 ref={heading} tabIndex={-1}>تمرین و مرور</h2><p>{experiment.lesson}</p><PracticeCheck practice={lesson.teaching.practice} nextLesson={lesson.field.next}/><button type="button" className="secondary" onClick={()=>move('lab')}>بازگشت به آزمایش</button></section>}
+  {view==='practice'&&<section className="database-practice"><h2 ref={heading} tabIndex={-1}>تمرین و مرور</h2><PracticeCheck practice={lesson.teaching.practice} nextLesson={lesson.field.next}/><button type="button" className="secondary" onClick={()=>move('lab')}>بازگشت به آزمایش</button></section>}
   {view==='trace'&&<div className="database-trace"><h2 ref={heading} tabIndex={-1} className="data-trace-heading">مسیر فنی و سناریوهای تکمیلی</h2>{trace}</div>}
  </div>;
 }

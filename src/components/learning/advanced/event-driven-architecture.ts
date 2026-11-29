@@ -245,9 +245,9 @@ export const {lesson,deep}=author({
   "quiz": [
     "ACK broker چه چیزی را اثبات می‌کند؟",
     [
-      "همه subscriberها اجرا شده‌اند",
+      "تمام consumerها اثر کسب‌وکار را commit کرده‌اند",
       "پذیرش طبق قرارداد broker",
-      "commit همه DBها"
+      "هر consumer پیام را دقیقاً یک‌بار دریافت خواهد کرد"
     ],
     1,
     "delivery و business commit مستقل‌اند."
@@ -256,8 +256,8 @@ export const {lesson,deep}=author({
     "consumer پس از commit پیش از ACK crash می‌کند؛ چه لازم است؟",
     [
       "dedup اتمیک با اثر",
-      "حذف همه retry",
-      "تکیه بر RAM"
+      "ACK پیش از commit برای جلوگیری از دریافت مجدد",
+      "ثبت شناسه پیام فقط بعد از commit در تراکنش مستقل"
     ],
     0,
     "اثر تکرار باید با شناسه پایدار کنترل شود."

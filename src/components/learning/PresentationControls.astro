@@ -1,0 +1,36 @@
+<div class="presentation-controls" aria-label="کنترل ارائه" role="group">
+ <button id="presentation-toggle" type="button" class="secondary" aria-pressed="false" title="حالت ارائه">حالت ارائه</button>
+ <button id="presentation-fullscreen" type="button" class="secondary" hidden aria-pressed="false">تمام‌صفحه</button>
+</div>
+<script>
+ const toggle=document.querySelector<HTMLButtonElement>('#presentation-toggle');
+ const fullscreen=document.querySelector<HTMLButtonElement>('#presentation-fullscreen');
+ const root=document.documentElement;
+ const setMode=(on:boolean)=>{
+  if(on)root.dataset.presentation='true';else delete root.dataset.presentation;
+  toggle?.setAttribute('aria-pressed',String(on));
+  if(toggle)toggle.textContent=on?'حالت آموزش':'حالت ارائه';
+  if(fullscreen)fullscreen.hidden=!on||!document.fullscreenEnabled;
+  try{sessionStorage.setItem('learn:presentation',String(on));}catch{}
+  window.dispatchEvent(new Event('learn:presentation'));
+ };
+ try{setMode(sessionStorage.getItem('learn:presentation')==='true');}catch{setMode(false);}
+ toggle?.addEventListener('click',()=>setMode(root.dataset.presentation!=='true'));
+ fullscreen?.addEventListener('click',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen();}catch{ /* presentation mode still works */ }
+ });
+ document.addEventListener('fullscreenchange',()=>{
+  if(fullscreen){fullscreen.textContent=document.fullscreenElement?'خروج از تمام‌صفحه':'تمام‌صفحه';fullscreen.setAttribute('aria-pressed',String(!!document.fullscreenElement));}
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.repeat||!event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.code!=='KeyP')return;
+  if((event.target as HTMLElement|null)?.closest('input,textarea,select,[contenteditable],dialog'))return;
+  event.preventDefault();setMode(root.dataset.presentation!=='true');
+ });
+</script>
+<style>
+ .presentation-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .presentation-controls button{font-size:12px;min-height:36px;padding:6px 10px}
+ .presentation-controls button[hidden]{display:none}
+ .presentation-controls button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+</style>

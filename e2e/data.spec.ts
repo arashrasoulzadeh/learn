@@ -317,12 +317,12 @@ for(const [slug,scenarios,quizAnswer,practiceAnswer,edge,edgeStage,stateText] of
   await expect(dialog).toBeVisible();
   await dialog.getByText('سنجش یادگیری',{exact:true}).first().click();
   for(const wrong of [0,1,2].filter(i=>i!==quizAnswer)){
-    await dialog.locator('.quiz-option').nth(wrong).click();
+    await dialog.locator(`.quiz-option[data-option-index="${wrong}"]`).click();
     await expect(dialog.getByRole('status')).toContainText('درست نیست');
     await expect(dialog.getByRole('status').locator('p')).not.toBeEmpty();
-    await expect(dialog.locator('.quiz-option').nth(wrong)).toHaveAttribute('aria-pressed','true');
+    await expect(dialog.locator(`.quiz-option[data-option-index="${wrong}"]`)).toHaveAttribute('aria-pressed','true');
   }
-  await dialog.locator('.quiz-option').nth(quizAnswer).click();
+  await dialog.locator(`.quiz-option[data-option-index="${quizAnswer}"]`).click();
   await expect(dialog.getByRole('status')).toContainText('درست است');
   await dialog.locator('.network-extra summary').filter({hasText:'تمرین عملی خارج از شبیه‌سازی'}).click();
   await expect(dialog.locator('.field-exercise small')).not.toBeEmpty();
@@ -334,12 +334,12 @@ for(const [slug,scenarios,quizAnswer,practiceAnswer,edge,edgeStage,stateText] of
   const practice=lab.locator('.practice-check');
   await expect(practice).toBeFocused();
   for(const wrong of [0,1,2].filter(i=>i!==practiceAnswer)){
-    await practice.locator('.practice-option').nth(wrong).click();
+    await practice.locator(`.practice-option[data-option-index="${wrong}"]`).click();
     await expect(practice.locator('.practice-feedback')).toHaveAttribute('data-correct','false');
     await expect(practice.locator('.practice-feedback p')).not.toBeEmpty();
     await expect(practice.locator('.practice-next')).toHaveCount(0);
   }
-  await practice.locator('.practice-option').nth(practiceAnswer).click();
+  await practice.locator(`.practice-option[data-option-index="${practiceAnswer}"]`).click();
   await expect(practice.locator('.practice-feedback')).toHaveAttribute('data-correct','true');
   const index=lessons.findIndex(l=>l[0]===slug);
   if(index<lessons.length-1)await expect(practice.locator('.practice-next')).toHaveAttribute('href','/learn/concepts/databases/'+lessons[index+1][0]+'/');
@@ -355,7 +355,7 @@ test('JWT continues to level three and the picker opens the current level in ord
  const jwt=page.locator('[data-lesson="jwt"]');
  await expect(page.locator('astro-island').filter({has:jwt})).not.toHaveAttribute('ssr','');
  await jwt.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
- await jwt.locator('.practice-option').nth(1).click();
+ await jwt.locator(`.practice-option[data-option-index="${1}"]`).click();
  await jwt.locator('.practice-next').click();
  await expect(page).toHaveURL(/\/databases\/sql-nosql\/$/);
  await page.locator('#lesson-picker .picker-trigger').click();

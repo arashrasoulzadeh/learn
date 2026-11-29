@@ -511,12 +511,12 @@ for(const [category,slug,quiz,answer,scenarios] of fixtures){
   const dialog=lab.getByRole('dialog',{name:'مرور و تکمیل یادگیری'});
   await dialog.getByText('سنجش یادگیری',{exact:true}).first().click();
   for(const wrong of [0,1,2].filter(i=>i!==quiz)){
-    await dialog.locator('.quiz-option').nth(wrong).click();
+    await dialog.locator(`.quiz-option[data-option-index="${wrong}"]`).click();
     await expect(dialog.getByRole('status')).toContainText('درست نیست');
     await expect(dialog.getByRole('status').locator('p')).not.toBeEmpty();
-    await expect(dialog.locator('.quiz-option').nth(wrong)).toHaveAttribute('aria-pressed','true');
+    await expect(dialog.locator(`.quiz-option[data-option-index="${wrong}"]`)).toHaveAttribute('aria-pressed','true');
   }
-  await dialog.locator('.quiz-option').nth(quiz).click();
+  await dialog.locator(`.quiz-option[data-option-index="${quiz}"]`).click();
   await expect(dialog.getByRole('status')).toContainText('درست است');
   await dialog.locator('.network-extra summary').filter({hasText:'تمرین عملی خارج از شبیه‌سازی'}).click();
   await expect(dialog.locator('.field-exercise small')).not.toBeEmpty();
@@ -527,12 +527,12 @@ for(const [category,slug,quiz,answer,scenarios] of fixtures){
   await lab.getByRole('link',{name:/حل تمرین کاربردی/}).click();
   const practice=lab.locator('.practice-check');
   for(const wrong of [0,1,2].filter(i=>i!==answer)){
-    await practice.locator('.practice-option').nth(wrong).click();
+    await practice.locator(`.practice-option[data-option-index="${wrong}"]`).click();
     await expect(practice.locator('.practice-feedback')).toHaveAttribute('data-correct','false');
     await expect(practice.locator('.practice-feedback p')).not.toBeEmpty();
     await expect(practice.locator('.practice-next')).toHaveCount(0);
   }
-  await practice.locator('.practice-option').nth(answer).click();
+  await practice.locator(`.practice-option[data-option-index="${answer}"]`).click();
   await expect(practice.locator('.practice-feedback')).toHaveAttribute('data-correct','true');
   const next=fixtures[fixtures.findIndex(l=>l[1]===slug)+1];
   if(next)await expect(practice.locator('.practice-next')).toHaveAttribute('href','/learn/concepts/'+next[0]+'/'+next[1]+'/');
@@ -547,7 +547,7 @@ test('five-level picker and cross-level practice links',async({page})=>{
  const lab=page.locator('[data-lesson=sharding]');
  await expect(page.locator('astro-island').filter({has:lab})).not.toHaveAttribute('ssr','');
  await lab.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
- await lab.locator('.practice-option').nth(1).click();
+ await lab.locator(`.practice-option[data-option-index="${1}"]`).click();
  await lab.locator('.practice-next').click();
  await expect(page).toHaveURL(/\/design-patterns\/solid\/$/);
  await page.locator('#lesson-picker .picker-trigger').click();
@@ -561,7 +561,7 @@ test('five-level picker and cross-level practice links',async({page})=>{
  const eda=page.locator('[data-lesson=event-driven-architecture]');
  await expect(page.locator('astro-island').filter({has:eda})).not.toHaveAttribute('ssr','');
  await eda.getByRole('button',{name:'تمرین و مرور',exact:true}).click();
- await eda.locator('.practice-option').nth(0).click();
+ await eda.locator(`.practice-option[data-option-index="${0}"]`).click();
  await eda.locator('.practice-next').click();
  await expect(page).toHaveURL(/\/system-design\/reverse-proxy\/$/);
 });
