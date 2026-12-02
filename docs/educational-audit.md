@@ -8,7 +8,7 @@ This document records the concrete implementation scope, not a certificate of te
 - [x] Add optional spaced-review scheduling, due queue, calendar-day tests and deletion (524b469; CI 46857591068 passed; main fast-forward confirmed; deployment pending).
 
 ## Networking — incremental enrichment
-All ten lesson sources and field exercises were inspected at varying levels of depth during the audit. Existing stage simulations and field exercises are preserved; the new study guide experiments use explicit simplified models and local calculation only. Authored, awaiting production verification:
+All ten lesson sources and field exercises were inspected at varying levels of depth during the audit. Existing stage simulations and field exercises are preserved; the new study guide experiments use explicit simplified models and local calculation only. Verified (46858526201), merged as 5f5839a and deployed successfully (46861449848):
 - [x] networking/http-request — compare serial cold connection and reused connection timing.
 - [x] networking/dns — positive cache TTL and elapsed time.
 - [x] networking/ip-port — IPv4 prefix and ordinary subnet host count; limitations of /31 and /32 noted.
@@ -23,7 +23,7 @@ All ten lesson sources and field exercises were inspected at varying levels of d
 Additional network topics (HTTP/2/3 and QUIC, CORS, detailed congestion control, IPv6 and NAT) are future scope, not claimed as exhaustively taught by these small experiments. Expand existing lessons when their instructional value justifies it; avoid duplicating recall cards or existing simulations. All calculations have deterministic test cases and a mobile keyboard/reset E2E scenario, which still require CI.
 
 ## Backend — incremental enrichment
-All ten lesson scenarios and bounded field exercises were inspected. The decision workbench adds local models with selectable inputs, assumptions, outputs and diagnostics, without replacing the existing debugger. Authored, awaiting production verification:
+All ten lesson scenarios and bounded field exercises were inspected. The decision workbench adds local models with selectable inputs, assumptions, outputs and diagnostics, without replacing the existing debugger. Verified (46861407483), merged as f30b69a; deployment pending at time of writing:
 - [x] software-engineering/process-thread — worker versus CPU capacity ceiling.
 - [x] software-engineering/stack-heap — retained object count and bounded cache budget.
 - [x] software-engineering/event-loop — minimum timer lateness under synchronous and microtask load.
@@ -37,11 +37,16 @@ All ten lesson scenarios and bounded field exercises were inspected. The decisio
 
 These models are deliberately bounded, not measurements, production routers, authenticators or token validators. The test suite checks every permitted input combination and a mobile policy exercise; CI is required.
 
-## Remaining targeted review
-- [ ] Data (10): query plans, isolation, locking, caching, replication and capacity.
-- [ ] Architecture (10): contract-preserving refactoring and architecture trade-offs.
-- [ ] Distributed systems (10): failure reasoning, policy comparisons and capacity estimates.
-- [ ] Server infrastructure (10): practical configuration, failure and operational decision exercises.
+## Remaining 40 study models — integrated candidate
+The existing database workbench, architecture workshop, system console and infrastructure labs are preserved. The additional guide models explore adjustable inputs, explicit assumptions and trade-offs, rather than replacing existing traces. Published route IDs were checked against the repository tree. Some related examples are intentionally revisited with different parameters for transfer practice.
+- [x] Data (10): write amplification, page-read estimates, B-tree height, atomic withdrawals, lock cycles, connection budgets, replication backlog, hot shards, cache hit load, single-flight.
+- [x] Design/architecture (10): substitution contracts, lifetimes, family compatibility, pricing invariants, observer failure isolation, dependency lifetimes, atomic commits, import direction, service boundaries, outbox recovery.
+- [x] Distributed systems (10): deadline budgets, weighted load, throughput ceilings, CDN traffic, redelivery, token buckets, breaker probes, fencing, partition reads, quorum.
+- [x] Infrastructure (10): failure capacity, catch-up, host routing, headroom, Amdahl speedup, probe choices, stale endpoint snapshot, rollout connection budget, promotion eligibility, session recovery.
+
+Local drafts passed strict TypeScript and 50 calculation tests. The integrated candidate has a 1,427-combination test, independent expected results for every model, per-route browser checks and a mobile keyboard test. These are not verified until CI completes. Technical assumptions were clarified during integration; real service behavior and performance are not measured. The final per-lesson source/reference and screenshot audit remains open.
+
+## Final verification
 - [ ] Final educational review, technical verification, accessibility and desktop/mobile screenshot review, and verified main deployment.
 
 ## Workflow

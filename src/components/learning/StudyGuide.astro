@@ -1,4 +1,5 @@
 ---
+import RemainingStudyExperiment from './RemainingStudyExperiment.astro';
 import {catalog,lessonUrl} from '../../lib/content';
 import {recallBank,assertRecallCoverage} from '../../lib/recall';
 import StudyRecall from './StudyRecall.astro';
@@ -43,6 +44,7 @@ const difficulty={beginner:'مقدماتی',intermediate:'متوسط',advanced:'
       </section>
       {current.data.category.id==='networking'&&networkExperiments[currentId.split('/').pop()!]&&<NetworkExperiment slug={currentId.split('/').pop()!}/>}
       {current.data.category.id==='software-engineering'&&backendExperiments[currentId.split('/').pop()!]&&<BackendExperiment slug={currentId.split('/').pop()!}/>}
+      <RemainingStudyExperiment lessonId={currentId}/>
       <StudyRecall cards={recallBank[currentId]}/>
       <SpacedReview currentId={currentId} concepts={concepts}/>
       {relatedLessons.length>0&&<section aria-labelledby="study-related"><h3 id="study-related">درس‌های مرتبط</h3><ul class="study-links">{relatedLessons.map(item=><li><a href={lessonUrl(item.id)}>{item.data.title}</a></li>)}</ul></section>}

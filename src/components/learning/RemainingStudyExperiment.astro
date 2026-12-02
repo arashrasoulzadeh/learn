@@ -1,0 +1,51 @@
+---
+import {getRemainingStudyModel,evaluateRemainingStudyModel} from '../../lib/remaining-study-models';
+const {lessonId}=Astro.props as {lessonId:string};
+const model=getRemainingStudyModel(lessonId);
+const initial=model?evaluateRemainingStudyModel(lessonId,model.inputs.map(i=>i.initial)):undefined;
+---
+{model&&initial&&<section data-remaining-study={lessonId} aria-labelledby="remaining-study-title" dir="rtl">
+  <h3 id="remaining-study-title">{model.title}</h3>
+  <p>{model.assumptions}</p>
+  <p>پیش از تغییر ورودی، نتیجه را پیش‌بینی کنید؛ سپس خروجی مدل را با پیش‌بینی خود مقایسه کنید.</p>
+  <div class="study-inputs">
+    {model.inputs.map((control,i)=><label><span dir="auto">{control.label}</span><select dir="ltr" data-study-model-input={i}>{control.options.map(option=><option value={option} selected={option===control.initial}>{option}</option>)}</select></label>)}
+  </div>
+  <div class="study-model-results" role="status" aria-live="polite" aria-atomic="true">
+    {model.outputs.map((label,i)=><div><span>{label}</span><strong dir="ltr" data-study-model-output={i}>{initial[i]}</strong></div>)}
+  </div>
+  <p>{model.explain}</p>
+  <button type="button" class="secondary" data-study-model-reset>بازنشانی مدل مطالعه</button>
+  <small>مدل آموزشی محلی است؛ هیچ درخواست شبکه، ورود واقعی، اجرای سرویس یا آزمون عملکرد انجام نمی‌شود.</small>
+</section>}
+<script>
+  import {getRemainingStudyModel,evaluateRemainingStudyModel} from '../../lib/remaining-study-models';
+  for(const root of document.querySelectorAll<HTMLElement>('[data-remaining-study]')){
+    const id=root.dataset.remainingStudy;
+    if(!id)continue;
+    const model=getRemainingStudyModel(id);
+    if(!model)continue;
+    const inputs=Array.from(root.querySelectorAll<HTMLSelectElement>('[data-study-model-input]'));
+    const outputs=Array.from(root.querySelectorAll<HTMLElement>('[data-study-model-output]'));
+    const render=()=>{
+      const results=evaluateRemainingStudyModel(id,inputs.map(input=>input.value));
+      outputs.forEach((output,i)=>output.textContent=results[i]);
+    };
+    inputs.forEach(input=>input.addEventListener('change',render));
+    root.querySelector('[data-study-model-reset]')?.addEventListener('click',()=>{
+      inputs.forEach((input,i)=>input.value=model.inputs[i].initial);
+      render();
+    });
+    render();
+  }
+</script>
+<style>
+  .study-inputs,.study-model-results{display:grid;gap:8px;min-width:0}
+  .study-inputs label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px}
+  .study-inputs select{min-width:0;width:100%;min-height:40px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px}
+  .study-model-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .study-model-results div{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:8px;min-width:0}
+  .study-model-results strong{color:var(--accent);overflow-wrap:anywhere}
+  button{justify-self:start;min-height:40px;white-space:normal}
+  @media(max-width:420px){.study-inputs label,.study-model-results{grid-template-columns:minmax(0,1fr)}}
+</style>
