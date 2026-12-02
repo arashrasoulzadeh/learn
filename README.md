@@ -4,7 +4,7 @@ Visual, interactive software engineering lessons. Content as code, deployed to G
 
 ## Local development
 
-Use Node.js 22 (22.12 or later).
+Use Node.js 24 or later, matching package.json and CI.
 
 ```sh
 npm install

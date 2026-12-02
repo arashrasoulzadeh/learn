@@ -39,7 +39,7 @@ const compact=(label:string)=>label.length>18?label.slice(0,17)+'…':label;
               const trace=deepLessons[slug];
               const lanes=trace?.lanes??[];
               const events=trace?.cases[0]?.events.slice(0,3)??[];
-              return <a class="picker-card" href={lessonUrl(item.id)} aria-current={item.id===currentId?'page':undefined} aria-label={item.data.title}>
+              return <a class="picker-card" href={lessonUrl(item.id)} aria-current={item.id===currentId?'page':undefined} aria-label={item.data.title} data-study-card={item.id} aria-describedby={"study-card-"+item.id.replaceAll("/","-")}>
                 <div class="picker-preview" aria-hidden="true" data-preview={slug}>
                   <div class="preview-top"><span><i/> شبیه‌سازی</span><span class="preview-number">{item.data.order.toLocaleString('fa-IR',{minimumIntegerDigits:2})}</span></div>
                   <div class="preview-lanes" style={`grid-template-columns:repeat(${Math.max(1,lanes.length)},minmax(0,1fr))`}>{lanes.map(lane=><span title={lane}>{compact(lane)}</span>)}</div>
@@ -53,7 +53,7 @@ const compact=(label:string)=>label.length>18?label.slice(0,17)+'…':label;
                   </svg>
                   <div class="preview-caption">{mainTitles[slug]??item.data.title}</div>
                 </div>
-                <div class="picker-card-body"><h4>{item.data.title}</h4><p>{item.data.description}</p><div class="picker-card-foot"><span>{item.data.estimatedMinutes.toLocaleString('fa-IR')} دقیقه</span>{item.id===currentId?<strong>✓ درس فعلی</strong>:<strong>شروع درس ←</strong>}</div></div>
+                <div class="picker-card-body"><h4>{item.data.title}</h4><p>{item.data.description}</p><span class="picker-study-status" id={"study-card-"+item.id.replaceAll("/","-")} data-study-card-status hidden></span><div class="picker-card-foot"><span>{item.data.estimatedMinutes.toLocaleString('fa-IR')} دقیقه</span>{item.id===currentId?<strong>✓ درس فعلی</strong>:<strong>شروع درس ←</strong>}</div></div>
               </a>
             })}
           </nav>
@@ -64,6 +64,7 @@ const compact=(label:string)=>label.length>18?label.slice(0,17)+'…':label;
   </dialog>
 </div>
 <script>
+  import {readStudyProgress,STUDY_EVENT,STUDY_KEY} from '../../lib/study-progress';
   const picker=document.querySelector<HTMLElement>('#lesson-picker');
   if(picker){
     const trigger=picker.querySelector<HTMLButtonElement>('.picker-trigger')!;
@@ -72,6 +73,18 @@ const compact=(label:string)=>label.length>18?label.slice(0,17)+'…':label;
     const scroll=dialog.querySelector<HTMLElement>('.picker-scroll')!;
     const tabs=Array.from(dialog.querySelectorAll<HTMLButtonElement>('[role=tab]'));
     const panels=Array.from(dialog.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const refreshProgress=()=>{
+      const progress=readStudyProgress();
+      for(const card of dialog.querySelectorAll<HTMLElement>('[data-study-card]')){
+        const label=card.querySelector<HTMLElement>('[data-study-card-status]')!;
+        const status=progress[card.dataset.studyCard!];
+        label.hidden=!status;
+        label.textContent=status==='studied'?'مطالعه شد':status==='review'?'نیاز به مرور':'';
+      }
+    };
+    window.addEventListener(STUDY_EVENT,refreshProgress);
+    window.addEventListener('storage',event=>{if(event.key===STUDY_KEY||event.key===null)refreshProgress();});
+    refreshProgress();
     function activate(tab:HTMLButtonElement,focus=false){
       tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;});
       panels.forEach(panel=>panel.hidden=panel.id!==tab.getAttribute('aria-controls'));
@@ -80,6 +93,7 @@ const compact=(label:string)=>label.length>18?label.slice(0,17)+'…':label;
       tab.scrollIntoView({block:'nearest',inline:'nearest'});
     }
     trigger.addEventListener('click',()=>{
+      refreshProgress();
       dialog.showModal();
       trigger.setAttribute('aria-expanded','true');
       activate(tabs.find(tab=>tab.dataset.group===dialog.dataset.currentGroup)??tabs[0]);
@@ -106,6 +120,8 @@ const compact=(label:string)=>label.length>18?label.slice(0,17)+'…':label;
 </script>
 <style>
   #lesson-picker{flex:none}
+  .picker-study-status{display:block;color:var(--accent);font-size:12px;font-weight:600;margin-block:4px}
+  .picker-study-status[hidden]{display:none}
   .picker-trigger,.picker-close{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:600;min-height:42px;padding:9px 12px;white-space:nowrap}
   .picker-trigger:hover,.picker-close:hover,.picker-trigger[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
   dialog{position:fixed;inset:0;margin:auto;padding:0;width:min(1140px,calc(100vw - 32px));max-width:none;max-height:min(90dvh,900px);border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px #0009;overflow:hidden;text-align:start;direction:rtl}

@@ -1,0 +1,57 @@
+import {test,expect} from '@playwright/test';
+
+test('study guide links prerequisites and preserves voluntary study status across lesson routes',async({page})=>{
+  const key='learn:study-progress:v1';
+  await page.goto('/learn/concepts/networking/tcp/');
+  const trigger=page.getByRole('button',{name:'راهنمای مطالعه',exact:true});
+  const dialog=page.getByRole('dialog',{name:'راهنمای مطالعه'});
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
+  await expect(dialog.getByRole('link').filter({hasText:'IP و Port'})).toHaveAttribute('href','/learn/concepts/networking/ip-port/');
+  await expect(dialog.getByRole('link').filter({hasText:'TLS و HTTPS'})).toHaveAttribute('href','/learn/concepts/networking/tls-https/');
+  const review=dialog.getByRole('button',{name:'نیاز به مرور',exact:true});
+  await review.click();
+  await expect(review).toHaveAttribute('aria-pressed','true');
+  await expect(dialog.locator('[data-study-item="networking/tcp"]')).toBeVisible();
+  await expect(dialog.locator('[data-study-count]')).toContainText('۱ نیاز به مرور');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await page.getByRole('button',{name:'انتخاب درس',exact:true}).click();
+  await expect(page.locator('[data-study-card="networking/tcp"] [data-study-card-status]')).toHaveText('نیاز به مرور');
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await trigger.click();
+  await expect(review).toHaveAttribute('aria-pressed','true');
+  const studied=dialog.getByRole('button',{name:'مطالعه شد',exact:true});
+  await studied.click();
+  await expect(studied).toHaveAttribute('aria-pressed','true');
+  await expect(dialog.locator('[data-study-count]')).toContainText('۱ مطالعه‌شده');
+  await dialog.getByRole('link').filter({hasText:'IP و Port'}).click();
+  await expect(page).toHaveURL(/\/networking\/ip-port\/$/);
+  await trigger.click();
+  await expect(dialog.locator('[data-study-count]')).toContainText('۱ مطالعه‌شده');
+  await expect(dialog.locator('[data-study-count]')).toContainText('۶۰ درس');
+  await page.keyboard.press('Escape');
+  await page.goto('/learn/concepts/networking/tcp/');
+  await trigger.click();
+  await dialog.getByRole('button',{name:'پاک کردن وضعیت این درس'}).click();
+  expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
+});
+
+test('supplementary infrastructure guide works on a phone when storage is disabled',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError');}});});
+  await page.goto('/learn/concepts/server-infrastructure/failover/');
+  const trigger=page.getByRole('button',{name:'راهنمای مطالعه',exact:true});
+  const dialog=page.getByRole('dialog',{name:'راهنمای مطالعه'});
+  await trigger.click();
+  await expect(dialog.getByRole('link',{name:/Distributed Lock/})).toHaveAttribute('href','/learn/concepts/system-design/distributed-lock/');
+  await dialog.getByRole('button',{name:'نیاز به مرور',exact:true}).click();
+  await expect(dialog.locator('[data-study-feedback]')).toContainText('در دسترس نیست');
+  await expect(dialog.locator('[data-study-item="server-infrastructure/failover"]')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
+  await page.screenshot({path:'test-results/study-guide-mobile.png',animations:'disabled'});
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
