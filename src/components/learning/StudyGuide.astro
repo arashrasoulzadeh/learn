@@ -5,6 +5,8 @@ import StudyRecall from './StudyRecall.astro';
 import SpacedReview from './SpacedReview.astro';
 import NetworkExperiment from './NetworkExperiment.astro';
 import {networkExperiments} from '../../lib/network-experiments';
+import BackendExperiment from './BackendExperiment.astro';
+import {backendExperiments} from '../../lib/backend-experiments';
 const {currentId}=Astro.props as {currentId:string};
 const {concepts}=await catalog();
 assertRecallCoverage(concepts.map(c=>c.id));
@@ -40,6 +42,7 @@ const difficulty={beginner:'مقدماتی',intermediate:'متوسط',advanced:'
         </ol>
       </section>
       {current.data.category.id==='networking'&&networkExperiments[currentId.split('/').pop()!]&&<NetworkExperiment slug={currentId.split('/').pop()!}/>}
+      {current.data.category.id==='software-engineering'&&backendExperiments[currentId.split('/').pop()!]&&<BackendExperiment slug={currentId.split('/').pop()!}/>}
       <StudyRecall cards={recallBank[currentId]}/>
       <SpacedReview currentId={currentId} concepts={concepts}/>
       {relatedLessons.length>0&&<section aria-labelledby="study-related"><h3 id="study-related">درس‌های مرتبط</h3><ul class="study-links">{relatedLessons.map(item=><li><a href={lessonUrl(item.id)}>{item.data.title}</a></li>)}</ul></section>}

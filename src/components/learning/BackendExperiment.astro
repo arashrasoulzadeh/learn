@@ -1,0 +1,42 @@
+---
+import {backendExperiments,evaluateBackendExperiment} from '../../lib/backend-experiments';
+const {slug}=Astro.props as {slug:string};
+const model=backendExperiments[slug];
+const initial=evaluateBackendExperiment(slug,model.controls.map(c=>c[2]));
+---
+<section data-backend-experiment={slug} aria-labelledby="backend-experiment-title">
+  <h3 id="backend-experiment-title">{model.title}</h3>
+  <p>{model.intro}</p>
+  <p>پیش از تغییر هر ورودی، نتیجه را پیش‌بینی کنید؛ سپس خروجی مدل را مقایسه کنید.</p>
+  <div class="decision-controls">
+    {model.controls.map(([label,options,initial],i)=><label><span>{label}</span><select dir="ltr" data-decision-input={i}>{options.map(option=><option value={option} selected={option===initial}>{option}</option>)}</select></label>)}
+  </div>
+  <div class="decision-results" role="status" aria-live="polite">
+    {model.results.map((label,i)=><div><span>{label}</span><strong dir="ltr" data-decision-result={i}>{initial[i]}</strong></div>)}
+  </div>
+  <p>{model.diagnostic}</p>
+  <button type="button" class="secondary decision-reset" data-decision-reset>بازنشانی مدل</button>
+  <small>این مدل محلی آموزشی است؛ هیچ کد سرویس، درخواست خارجی، ورود واقعی یا سنجش عملکرد اجرا نمی‌شود.</small>
+</section>
+<script>
+  import {backendExperiments,evaluateBackendExperiment} from '../../lib/backend-experiments';
+  const root=document.querySelector<HTMLElement>('[data-backend-experiment]');
+  if(root){
+    const slug=root.dataset.backendExperiment!,model=backendExperiments[slug];
+    const inputs=Array.from(root.querySelectorAll<HTMLSelectElement>('[data-decision-input]'));
+    const outputs=Array.from(root.querySelectorAll<HTMLElement>('[data-decision-result]'));
+    const render=()=>evaluateBackendExperiment(slug,inputs.map(input=>input.value)).forEach((value,i)=>outputs[i].textContent=value);
+    inputs.forEach(input=>input.addEventListener('change',render));
+    root.querySelector('[data-decision-reset]')?.addEventListener('click',()=>{inputs.forEach((input,i)=>input.value=model.controls[i][2]);render();});
+    render();
+  }
+</script>
+<style>
+  .decision-controls,.decision-results{display:grid;gap:8px;min-width:0}
+  .decision-controls label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px}
+  .decision-controls select{min-width:0;width:100%;min-height:40px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px}
+  .decision-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .decision-results div{min-width:0;display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:8px}
+  .decision-results strong{color:var(--accent);overflow-wrap:anywhere;white-space:normal}
+  .decision-reset{justify-self:start}
+</style>
