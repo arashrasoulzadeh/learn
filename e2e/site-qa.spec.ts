@@ -83,3 +83,29 @@ test(slug+' — Persian lesson and every quiz option gives feedback',async({page
   }
 });
 }
+
+test('study guide opens, reveals recall and updates new study models across browsers',async({page})=>{
+  for(const [id,selector,control,value,outcome] of [
+    ['software-engineering/authorization','[data-backend-experiment]','[data-decision-input="2"]','self','Allowed'],
+    ['databases/transactions-acid','[data-remaining-study]','[data-study-model-input="1"]','50','0'],
+    ['server-infrastructure/failover','[data-remaining-study]','[data-study-model-input="0"]','fenced','hold']
+  ]){
+    await page.goto('/learn/concepts/'+id+'/');
+    const trigger=page.getByRole('button',{name:'راهنمای مطالعه',exact:true});
+    await trigger.click();
+    const dialog=page.getByRole('dialog',{name:'راهنمای مطالعه'});
+    const model=dialog.locator(selector);
+    await expect(model).toBeVisible();
+    await model.locator(control).selectOption(value);
+    const output=model.locator('[data-decision-result="0"],[data-study-model-output="0"]');
+    await expect(output).toHaveText(outcome);
+    const first=dialog.locator('[data-recall-card]').first();
+    await first.locator('summary').click();
+    await expect(first.locator('[data-recall-answer]')).toBeVisible();
+    await dialog.locator('[data-review-grade="good"]').click();
+    await expect(dialog.locator('[data-review-current]')).toHaveAttribute('data-due',/^\d{4}-\d{2}-\d{2}$/);
+    await dialog.locator('[data-review-grade="clear"]').click();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  }
+});

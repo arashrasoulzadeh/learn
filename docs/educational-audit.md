@@ -44,9 +44,10 @@ The existing database workbench, architecture workshop, system console and infra
 - [x] Distributed systems (10): deadline budgets, weighted load, throughput ceilings, CDN traffic, redelivery, token buckets, breaker probes, fencing, partition reads, quorum.
 - [x] Infrastructure (10): failure capacity, catch-up, host routing, headroom, Amdahl speedup, probe choices, stale endpoint snapshot, rollout connection budget, promotion eligibility, session recovery.
 
-Local drafts passed strict TypeScript and 50 calculation tests. The integrated candidate has a 1,427-combination test, independent expected results for every model, per-route browser checks and a mobile keyboard test. These are not verified until CI completes. Technical assumptions were clarified during integration; real service behavior and performance are not measured. The final per-lesson source/reference and screenshot audit remains open.
+Local drafts passed strict TypeScript and 50 calculation tests. The integrated candidate has a 1,427-combination test, independent expected results for every model, per-route browser checks and a mobile keyboard test. These are not verified until CI completes. Technical assumptions were clarified during integration; real service behavior and performance are not measured. The data and advanced source definitions and all ten supplementary infrastructure pages were examined again for their goals, normal/edge scenarios, assumptions, pitfalls and references. All existing primary teaching experiences remain available. Technical limitations and future scope are explicit rather than treated as solved by small models. Final CI and screenshot review remain open.
 
 ## Final verification
+- [x] Add open-dialog accessibility checks (critical/serious violations fail), desktop/mobile screenshots for one representative lesson in each of the six groups, and cross-browser smoke tests for additional study models. Preserve screenshot artifacts independently of Playwright output-directory cleanup. These checks are authored and await CI.
 - [ ] Final educational review, technical verification, accessibility and desktop/mobile screenshot review, and verified main deployment.
 
 ## Workflow

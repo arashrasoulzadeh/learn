@@ -56,6 +56,12 @@ jobs:
           name: server-visual-audit-${{ github.run_attempt }}
           path: test-results
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: study-visual-audit-${{ github.run_attempt }}
+          path: qa-visuals
+          if-no-files-found: ignore
       - name: Choose unique Pages artifact name
         id: artifact_name
         run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
