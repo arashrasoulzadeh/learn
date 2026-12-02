@@ -1,0 +1,58 @@
+---
+import type {RecallSet} from '../../lib/recall/types';
+const {cards}=Astro.props as {cards:RecallSet};
+const stages=['مفهوم','عیب‌یابی','کاربرد در مسئلهٔ تازه'];
+---
+<section aria-labelledby="study-recall-title" data-study-recall>
+  <h3 id="study-recall-title">بازیابی فعال از حافظه</h3>
+  <p>ابتدا پاسخ را با زبان خودتان بگویید یا روی کاغذ بنویسید؛ سپس پاسخ نمونه را باز کنید و خودتان ارزیابی کنید. پاسخ‌ها در این صفحه ذخیره یا ارسال نمی‌شوند.</p>
+  <ol class="recall-cards">
+    {cards.map(([prompt,answer],i)=><li data-recall-card>
+      <span class="recall-stage">{stages[i]}</span>
+      <h4>{prompt}</h4>
+      <details>
+        <summary>نمایش پاسخ نمونه</summary>
+        <p data-recall-answer>{answer}</p>
+        <div class="recall-options" role="group" aria-label={'خودارزیابی سؤال '+(i+1).toLocaleString('fa-IR')}>
+          <button type="button" class="secondary" data-recall-grade="understood" aria-pressed="false">پاسخ من کافی بود</button>
+          <button type="button" class="secondary" data-recall-grade="again" aria-pressed="false">دوباره تمرین می‌کنم</button>
+        </div>
+      </details>
+    </li>)}
+  </ol>
+  <p data-recall-score role="status">هنوز خودارزیابی انجام نشده است.</p>
+  <button type="button" class="secondary recall-reset" data-recall-reset>شروع دوبارهٔ مرور</button>
+  <small>نتیجه صرفاً خودارزیابی این نوبت است، نه نمرهٔ رسمی یا گواه تسلط. برای مرور بعدی می‌توانید وضعیت درس را «نیاز به مرور» علامت بزنید.</small>
+</section>
+<script>
+  const root=document.querySelector<HTMLElement>('[data-study-recall]');
+  if(root){
+    const cards=Array.from(root.querySelectorAll<HTMLElement>('[data-recall-card]'));
+    const score=root.querySelector<HTMLElement>('[data-recall-score]')!;
+    const render=()=>{
+      const understood=cards.filter(c=>c.dataset.grade==='understood').length;
+      const again=cards.filter(c=>c.dataset.grade==='again').length;
+      score.textContent=understood+again===0?'هنوز خودارزیابی انجام نشده است.':understood.toLocaleString('fa-IR')+' پاسخ کافی · '+again.toLocaleString('fa-IR')+' نیازمند تمرین · از '+cards.length.toLocaleString('fa-IR')+' سؤال';
+      for(const card of cards)for(const button of card.querySelectorAll<HTMLButtonElement>('[data-recall-grade]'))button.setAttribute('aria-pressed',String(card.dataset.grade===button.dataset.recallGrade));
+    };
+    for(const card of cards)for(const button of card.querySelectorAll<HTMLButtonElement>('[data-recall-grade]'))button.addEventListener('click',()=>{card.dataset.grade=button.dataset.recallGrade;render();});
+    root.querySelector('[data-recall-reset]')?.addEventListener('click',()=>{
+      for(const card of cards){delete card.dataset.grade;card.querySelector('details')!.open=false;}
+      render();
+      cards[0]?.querySelector('summary')?.focus();
+    });
+    render();
+  }
+</script>
+<style>
+  .recall-cards{display:grid;gap:12px;padding:0;list-style:none;margin:0}
+  .recall-cards li{padding:10px;border:1px solid var(--line);border-radius:8px;display:grid;gap:6px;min-width:0}
+  .recall-stage{color:var(--accent);font-size:12px;font-weight:600}
+  .recall-cards h4,.recall-cards p{margin:0}
+  .recall-cards summary{cursor:pointer;color:var(--accent);padding-block:6px;font-weight:600}
+  .recall-cards details p{padding:8px;border-inline-start:2px solid var(--accent)}
+  .recall-options{display:flex;flex-wrap:wrap;gap:6px;padding-block-start:8px}
+  .recall-options button{white-space:normal;min-height:40px}
+  .recall-options button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+  .recall-reset{justify-self:start;white-space:normal}
+</style>
