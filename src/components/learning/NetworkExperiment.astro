@@ -1,0 +1,52 @@
+---
+import {networkExperiments,evaluateNetworkExperiment,networkInterpretation} from '../../lib/network-experiments';
+const {slug}=Astro.props as {slug:string};
+const model=networkExperiments[slug];
+const initial=evaluateNetworkExperiment(slug,model.inputs);
+---
+<section data-network-experiment={slug} aria-labelledby="network-experiment-title">
+  <h3 id="network-experiment-title">{model.title}</h3>
+  <p>{model.intro}</p>
+  <div class="experiment-inputs" dir="rtl">
+    {model.labels.map((label,i)=><label class="experiment-control"><span dir="auto">{label}</span><input type="range" min={model.min?.[i]??0} max={model.max[i]} step="1" value={model.inputs[i]} data-experiment-input={i}/><output dir="ltr" data-experiment-value={i}>{model.inputs[i]}</output></label>)}
+  </div>
+  <div class="experiment-outputs" role="status" aria-live="polite">
+    {model.cases.map((label,i)=><div><span>{label}</span><strong dir="ltr" data-experiment-result={i}>{initial[i].toLocaleString('en-US',{maximumFractionDigits:2})} {model.unit}</strong></div>)}
+  </div>
+  <p data-experiment-interpretation aria-live="polite">{networkInterpretation(slug,model.inputs)}</p>
+  <code class="experiment-formula" dir="ltr">{model.formula}</code>
+  <p>{model.diagnostic}</p>
+  <button class="secondary experiment-reset" type="button" data-experiment-reset>بازنشانی آزمایش</button>
+  <small>محاسبهٔ محلی آموزشی است؛ هیچ درخواست شبکه یا اندازه‌گیری واقعی انجام نمی‌شود.</small>
+</section>
+<script>
+  import {networkExperiments,evaluateNetworkExperiment,networkInterpretation} from '../../lib/network-experiments';
+  const root=document.querySelector<HTMLElement>('[data-network-experiment]');
+  if(root){
+    const slug=root.dataset.networkExperiment!,model=networkExperiments[slug];
+    const inputs=Array.from(root.querySelectorAll<HTMLInputElement>('[data-experiment-input]'));
+    const values=Array.from(root.querySelectorAll<HTMLOutputElement>('[data-experiment-value]'));
+    const outputs=Array.from(root.querySelectorAll<HTMLElement>('[data-experiment-result]'));
+    const interpretation=root.querySelector<HTMLElement>('[data-experiment-interpretation]')!;
+    const render=()=>{
+      const v=inputs.map(i=>Number(i.value));
+      values.forEach((value,i)=>value.textContent=String(v[i]));
+      evaluateNetworkExperiment(slug,v).forEach((value,i)=>outputs[i].textContent=value.toLocaleString('en-US',{maximumFractionDigits:2})+(model.unit?' '+model.unit:''));
+      interpretation.textContent=networkInterpretation(slug,v);
+    };
+    inputs.forEach(input=>input.addEventListener('input',render));
+    root.querySelector('[data-experiment-reset]')?.addEventListener('click',()=>{inputs.forEach((input,i)=>input.value=String(model.inputs[i]));render();});
+    render();
+  }
+</script>
+<style>
+  .experiment-inputs,.experiment-outputs{display:grid;gap:8px;min-width:0}
+  .experiment-control{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1fr) auto;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px}
+  .experiment-control input{width:100%;min-width:0;accent-color:var(--accent)}
+  .experiment-control span{font-size:12px;overflow-wrap:anywhere}
+  .experiment-outputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .experiment-outputs div{display:grid;gap:5px;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .experiment-outputs strong{font-size:20px;color:var(--accent);overflow-wrap:anywhere}
+  .experiment-formula{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;border:1px solid var(--line);border-radius:8px;text-align:left}
+  .experiment-reset{justify-self:start}
+</style>
