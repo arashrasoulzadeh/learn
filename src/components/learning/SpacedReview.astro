@@ -1,0 +1,71 @@
+---
+import {lessonUrl,type Lesson} from '../../lib/content';
+const {currentId,concepts}=Astro.props as {currentId:string;concepts:Lesson[]};
+---
+<section aria-labelledby="spaced-review-title" data-spaced-review data-lesson-id={currentId}>
+  <h3 id="spaced-review-title">مرور فاصله‌دار</h3>
+  <p>پس از بازیابی از حافظه، نتیجه را خودتان ثبت کنید. فاصلهٔ پیشنهادی از یک روز شروع می‌شود و با مرور موفقِ به‌موقع به ۳، ۷، ۱۴، ۳۰ و ۶۰ روز می‌رسد. پاسخ دشوار، فاصله را به یک روز برمی‌گرداند.</p>
+  <p class="review-due" data-review-current role="status">هنوز مرور زمان‌بندی نشده است.</p>
+  <div class="review-actions" role="group" aria-label="برنامهٔ مرور این درس">
+    <button class="secondary" type="button" data-review-grade="good">مرور خوب بود</button>
+    <button class="secondary" type="button" data-review-grade="again">فردا دوباره مرور می‌کنم</button>
+    <button class="secondary" type="button" data-review-grade="clear" disabled>حذف برنامهٔ این درس</button>
+  </div>
+  <p data-review-feedback role="status" class="review-muted"></p>
+  <h4>مرورهای موعدرسیده</h4>
+  <p data-review-count class="review-muted"></p>
+  <ul class="review-links">{concepts.map(item=><li hidden data-review-id={item.id}><a href={lessonUrl(item.id)}>{item.data.title}</a></li>)}</ul>
+  <small>این برنامه اختیاری و فقط در همین مرورگر است؛ یادآوری بیرون از سایت ارسال نمی‌شود و نتیجه گواه تسلط نیست.</small>
+</section>
+<script>
+  import {readReviewSchedule,updateReviewSchedule,localDay,REVIEW_EVENT,REVIEW_KEY} from '../../lib/review-schedule';
+  const root=document.querySelector<HTMLElement>('[data-spaced-review]');
+  if(root){
+    const id=root.dataset.lessonId!;
+    const current=root.querySelector<HTMLElement>('[data-review-current]')!;
+    const feedback=root.querySelector<HTMLElement>('[data-review-feedback]')!;
+    const count=root.querySelector<HTMLElement>('[data-review-count]')!;
+    const items=Array.from(root.querySelectorAll<HTMLElement>('[data-review-id]'));
+    const controls=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-review-grade]'));
+    const formatDay=(day:string)=>{
+      const [y,m,d]=day.split('-').map(Number);
+      return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(y,m-1,d,12));
+    };
+    const render=()=>{
+      const schedule=readReviewSchedule(),today=localDay(),entry=schedule[id];
+      let due=0,scheduled=0;
+      for(const item of items){
+        const e=schedule[item.dataset.reviewId!];
+        if(e)scheduled++;
+        item.hidden=!e||e.due>today;
+        if(!item.hidden)due++;
+      }
+      current.textContent=entry?'مرور بعدی: '+formatDay(entry.due)+(entry.due<=today?' · موعد رسیده':''):'هنوز مرور زمان‌بندی نشده است.';
+      if(entry)current.dataset.due=entry.due;else delete current.dataset.due;
+      count.textContent=due.toLocaleString('fa-IR')+' درس موعدرسیده · '+scheduled.toLocaleString('fa-IR')+' درس زمان‌بندی‌شده';
+      for(const control of controls)if(control.dataset.reviewGrade==='clear')control.disabled=!entry;
+    };
+    for(const control of controls)control.addEventListener('click',()=>{
+      const grade=control.dataset.reviewGrade;
+      if(grade!=='good'&&grade!=='again'&&grade!=='clear')return;
+      const today=localDay(),previous=readReviewSchedule()[id];
+      const saved=updateReviewSchedule(id,grade,today);
+      feedback.textContent=!saved?'ذخیرهٔ مرورگر در دسترس نیست؛ تغییر فقط در این صفحه باقی می‌ماند.':grade==='good'&&previous&&previous.due>today?'موعد قبلی حفظ شد؛ تمرین زودتر فاصله را افزایش نمی‌دهد.':'برنامهٔ مرور به‌روز شد.';
+    });
+    window.addEventListener(REVIEW_EVENT,render);
+    window.addEventListener('storage',event=>{if(event.key===REVIEW_KEY||event.key===null)render();});
+    window.addEventListener('focus',render);
+    root.closest('dialog')?.addEventListener('beforetoggle',render);
+    document.querySelector('.study-trigger')?.addEventListener('click',render);
+    render();
+  }
+</script>
+<style>
+  .review-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .review-actions button{white-space:normal;min-height:40px}
+  .review-due{font-weight:600}
+  .review-muted{color:var(--muted)}
+  .review-links{margin:0;padding-inline-start:24px}
+  .review-links a{color:var(--accent);text-decoration:underline}
+  [data-review-id][hidden]{display:none}
+</style>

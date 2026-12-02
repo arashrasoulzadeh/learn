@@ -2,6 +2,7 @@
 import {catalog,lessonUrl} from '../../lib/content';
 import {recallBank,assertRecallCoverage} from '../../lib/recall';
 import StudyRecall from './StudyRecall.astro';
+import SpacedReview from './SpacedReview.astro';
 const {currentId}=Astro.props as {currentId:string};
 const {concepts}=await catalog();
 assertRecallCoverage(concepts.map(c=>c.id));
@@ -37,6 +38,7 @@ const difficulty={beginner:'مقدماتی',intermediate:'متوسط',advanced:'
         </ol>
       </section>
       <StudyRecall cards={recallBank[currentId]}/>
+      <SpacedReview currentId={currentId} concepts={concepts}/>
       {relatedLessons.length>0&&<section aria-labelledby="study-related"><h3 id="study-related">درس‌های مرتبط</h3><ul class="study-links">{relatedLessons.map(item=><li><a href={lessonUrl(item.id)}>{item.data.title}</a></li>)}</ul></section>}
       <section aria-labelledby="study-status">
         <h3 id="study-status">وضعیت مطالعهٔ من</h3>
