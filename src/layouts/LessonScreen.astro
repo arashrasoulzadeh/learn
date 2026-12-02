@@ -3,7 +3,7 @@ import '../styles/global.css';
 import '../styles/presentation.css';
 import '../styles/learning-interactions.css';
 import LearningHeader from '../components/learning/LearningHeader.astro';
-import { renderLesson, lessonUrl, type Lesson } from '../lib/content';
+import { renderLesson, lessonUrl, url, type Lesson } from '../lib/content';
 const { lesson, isHome = false } = Astro.props as { lesson: Lesson; isHome?: boolean };
 const { Content } = await renderLesson(lesson);
 const canonical = new URL(lessonUrl(lesson.id), Astro.site);
@@ -15,6 +15,7 @@ const canonical = new URL(lessonUrl(lesson.id), Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={lesson.data.description} />
   <meta name="theme-color" content="#10141e" />
+  <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
   <link rel="canonical" href={canonical} />
   <title>{lesson.data.title}</title>
 </head>

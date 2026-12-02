@@ -47,7 +47,7 @@ export function LabToolbar({playback,count,children,actions}:{playback:Playback;
   </div>;
 }
 export function LabTimeline({steps,step,onChange,label='مراحل درس'}:{steps:readonly LearningStep[];step:number;onChange:(i:number)=>void;label?:string}){
-  return <nav className="request-timeline" aria-label={label} style={{'--step-count':steps.length} as CSSProperties}>{steps.map((s,i)=><button type="button" className="request-step" key={i} aria-current={step===i?'step':undefined} data-done={i<step} aria-label={s.name} onClick={()=>onChange(i)}><span>{faNumber(i+1)}</span><strong>{s.short}</strong></button>)}</nav>;
+  return <nav className="request-timeline" aria-label={label} style={{'--step-count':steps.length} as CSSProperties}>{steps.map((s,i)=><button type="button" className="request-step" key={i} aria-current={step===i?'step':undefined} data-done={i<step} aria-label={`${faNumber(i+1)} ${s.short} — ${s.name}`} onClick={()=>onChange(i)}><span>{faNumber(i+1)}</span><strong>{s.short}</strong></button>)}</nav>;
 }
 export function LabStage({name,label,children,explanation,route,next,result,visual,evidence,context,diagnostic,compact=false}:{name:string;label:string;children:ReactNode;explanation?:string;route?:string[];next?:string;result?:string;visual?:ReactNode;evidence?:ReactNode;context?:string;diagnostic?:string;compact?:boolean}){
   const technical=<>

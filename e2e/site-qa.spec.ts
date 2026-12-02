@@ -109,3 +109,19 @@ test('study guide opens, reveals recall and updates new study models across brow
     await expect(trigger).toBeFocused();
   }
 });
+
+test('base-aware favicon and visible timeline label are accessible',async({page})=>{
+  for(const path of ['/learn/','/learn/catalog/']){
+    await page.goto(path);
+    const icon=page.locator('link[rel="icon"]');
+    await expect(icon).toHaveAttribute('href','/learn/favicon.svg');
+    const response=await page.request.get('/learn/favicon.svg');
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toContain('image/svg+xml');
+  }
+  await page.goto('/learn/');
+  const dns=page.getByRole('navigation',{name:'مراحل درخواست'}).getByRole('button',{name:/۲ DNS.*یافتن نشانی IP دامنه/});
+  await expect(dns).toBeVisible();
+  await dns.click();
+  await expect(dns).toHaveAttribute('aria-current','step');
+});
