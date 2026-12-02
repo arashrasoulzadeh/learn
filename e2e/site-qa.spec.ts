@@ -120,8 +120,9 @@ test('base-aware favicon and visible timeline label are accessible',async({page}
     expect(response.headers()['content-type']).toContain('image/svg+xml');
   }
   await page.goto('/learn/');
-  const dns=page.getByRole('navigation',{name:'مراحل درخواست'}).getByRole('button',{name:/۲ DNS.*یافتن نشانی IP دامنه/});
+  const dns=page.getByRole('navigation',{name:'مراحل درخواست'}).getByRole('button',{name:/۲\s*DNS/});
   await expect(dns).toBeVisible();
+  await expect(dns).toHaveAttribute('aria-description','یافتن نشانی IP دامنه');
   await dns.click();
   await expect(dns).toHaveAttribute('aria-current','step');
 });

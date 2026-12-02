@@ -45,3 +45,12 @@ for(const [group,id,selector] of studySamples){
     });
   }
 }
+
+test('HTTP timeline visible labels are the native accessible names',async({page},info)=>{
+  await page.goto('/learn/');
+  const timeline=page.getByRole('navigation',{name:'مراحل درخواست'});
+  await expect(timeline.getByRole('button',{name:/۲\s*DNS/})).toBeVisible();
+  const results=await new AxeBuilder({page}).include('.request-timeline').withRules(['label-content-name-mismatch']).analyze();
+  await info.attach('timeline-label-audit',{body:JSON.stringify(results,null,2),contentType:'application/json'});
+  expect(results.violations).toEqual([]);
+});
