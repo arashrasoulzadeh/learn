@@ -16,7 +16,9 @@ Use Callout, Quiz and VideoPlayer from src/components/learning. Add new simulati
 
 ## Validation
 
-Run npm install, npm run check and npm run build. Preview under /learn/. Check keyboard navigation, small screens, light and dark themes, reduced motion and error scenarios. Publish through a pull request after the initial bootstrap.
+Use Node.js 24 or later. Run `npm ci`, `npx playwright install chromium`, and `npm run verify` before publishing. Preview the production build under `/learn/`. Check keyboard navigation, small screens, light and dark themes, reduced motion and error scenarios.
+
+Follow [AGENTS.md](AGENTS.md): when local execution is blocked, push a temporary `verify/*` branch and wait for its full GitHub Actions verification to succeed. Fast-forward `main` to the exact verified commit without a pull request or force push, then confirm the Pages deployment separately. Do not update `main` while verification is pending or failing.
 
 ## Presentation
 The learning screen is immersive and uses all available viewport space. Keep the published MDX focused on the educational experience itself; extended source notes may live under docs/lessons. The root route starts with networking/http-request, while every lesson retains its own stable URL.
