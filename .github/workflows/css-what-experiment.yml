@@ -1,0 +1,53 @@
+name: Experimental css-what compatibility
+on:
+  push:
+    branches: ['verify/css-what-compatibility-20261210']
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Inspect registry and regenerate candidate lockfile
+        run: |
+          npm view css-what@8.1.0 version engines dist.integrity --json
+          npm view svgo@latest version dependencies --json
+          npm view css-select@latest version dependencies --json
+          npm pkg set overrides.css-what=8.1.0
+          npm install --package-lock-only --ignore-scripts --no-audit
+          git diff -- package.json package-lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-candidate-lockfile
+          path: |
+            package.json
+            package-lock.json
+      - run: npm ci
+      - name: Selector and SVG compatibility
+        run: |
+          npm ls css-what css-select svgo astro
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createRequire} from 'node:module';
+          import {parse,stringify} from 'css-what';
+          import {optimize} from 'svgo';
+          const require=createRequire(import.meta.url);
+          const css=require('css-what');
+          const selector='rect.active > circle';
+          assert.equal(stringify(parse(selector)),selector);
+          assert.deepEqual(css.parse(selector),parse(selector));
+          const svg='<svg xmlns="http://www.w3.org/2000/svg"><style>rect{fill:red}</style><rect width="10" height="10"/></svg>';
+          const result=optimize(svg,{plugins:['inlineStyles']});
+          assert.match(result.data,/fill:\s*red|fill="red"|fill="#f00"/);
+          assert.doesNotMatch(result.data,/<style>rect/);
+          console.log('Selector and SVG compatibility passed');
+          JS
+      - name: Moderate security audit
+        run: npm audit --audit-level=moderate
+      - run: npm run check
+      - run: npm run build
