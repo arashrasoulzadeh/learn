@@ -1,0 +1,25 @@
+<!-- Set the same theme before paint in every layout. Storage is optional. -->
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: light)');
+    let preference = null;
+    try {
+      const saved = localStorage.getItem('learn.theme');
+      if (saved === 'light' || saved === 'dark') preference = saved;
+    } catch {}
+    const apply = (theme) => {
+      root.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f4f7f8' : '#0d1420');
+      window.dispatchEvent(new Event('learn:theme'));
+    };
+    apply(preference || (system.matches ? 'light' : 'dark'));
+    system.addEventListener('change', () => {
+      if (!preference) apply(system.matches ? 'light' : 'dark');
+    });
+    window.addEventListener('learn:theme-selected', () => {
+      preference = root.dataset.theme;
+      apply(preference);
+    });
+  })();
+</script>
