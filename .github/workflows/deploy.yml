@@ -133,9 +133,30 @@ jobs:
           name: quality-reports-${{ github.run_attempt }}
           path: qa-reports
           if-no-files-found: ignore
+  theme-readability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Audit text contrast and theme persistence across all published lessons
+        run: npx playwright test --config playwright.readability.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-readability-visuals-${{ github.run_attempt }}
+          path: |
+            qa-theme-visuals
+            test-results
+          if-no-files-found: ignore
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, cross-browser, quality]
+    needs: [build, cross-browser, quality, theme-readability]
     runs-on: ubuntu-latest
     permissions:
       pages: write
