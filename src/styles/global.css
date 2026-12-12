@@ -758,3 +758,12 @@ html[lang=fa] .prose :not(pre)>code{color:var(--ink)}
   .request-step strong,.request-step span{font-size:12px}
   .request-detail .request-message pre{font-size:12px}
 }
+
+/* Search highlights, smaller screens and native controls keep the chosen theme. */
+.pagefind-ui mark{background:var(--accent-soft);color:var(--ink);font-weight:700}
+:is(.lab-dialog,.study-dialog,dialog) :is(input,select,textarea){color:var(--ink);background-color:var(--panel)}
+@media(max-width:480px){
+  .topbar .nav{flex-wrap:wrap;padding-block:10px;gap:8px;min-height:0}
+  .topbar .navlinks{flex:1 1 100%;flex-wrap:wrap;justify-content:space-between}
+  html{scroll-padding-top:120px}
+}
