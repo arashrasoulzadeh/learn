@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeInit from '../components/ThemeInit.astro';
 import '../styles/presentation.css';
 import '../styles/learning-interactions.css';
 import LearningHeader from '../components/learning/LearningHeader.astro';
@@ -14,7 +15,8 @@ const canonical = new URL(lessonUrl(lesson.id), Astro.site);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={lesson.data.description} />
-  <meta name="theme-color" content="#10141e" />
+  <meta name="theme-color" content="#0d1420" />
+  <ThemeInit />
   <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
   <link rel="canonical" href={canonical} />
   <title>{lesson.data.title}</title>
