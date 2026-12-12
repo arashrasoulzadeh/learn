@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import ThemeInit from '../components/ThemeInit.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { url } from '../lib/content';
 const { title = 'Learn', description = 'آموزش تصویری و تعاملی مهندسی نرم‌افزار.', page = '' } = Astro.props;
 ---
@@ -12,25 +14,15 @@ const { title = 'Learn', description = 'آموزش تصویری و تعاملی 
   <meta name="theme-color" content="#10141e" />
   <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
   <title>{title === 'Learn' ? 'لرن — آموزش تصویری مهندسی نرم‌افزار' : title + ' | Learn'}</title>
-  <script is:inline>
-    try { document.documentElement.dataset.theme = localStorage.getItem('learn.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch {}
-  </script>
+  <ThemeInit />
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
   <header class="topbar"><nav class="nav wrap" aria-label="ناوبری اصلی">
     <a class="brand" href={url()}><span class="logo">L<span>.</span></span> لرن<span class="brand-tag">/ مهندسی نرم‌افزار</span></a>
-    <div class="navlinks"><a href={url('catalog/')} aria-current={page==='catalog'?'page':undefined}>آموزش‌ها</a><a href={url('search/')} aria-current={page==='search'?'page':undefined}>جست‌وجو</a><a href="https://github.com/arashrasoulzadeh/learn">گیت‌هاب ↗</a><button type="button" id="theme-toggle" class="icon-button" aria-label="تغییر پوستهٔ رنگی">◐</button></div>
+    <div class="navlinks"><a href={url('catalog/')} aria-current={page==='catalog'?'page':undefined}>آموزش‌ها</a><a href={url('search/')} aria-current={page==='search'?'page':undefined}>جست‌وجو</a><a href="https://github.com/arashrasoulzadeh/learn">گیت‌هاب ↗</a><ThemeToggle /></div>
   </nav></header>
   <main id="main" class="wrap"><slot /></main>
   <footer class="wrap footer"><span>لرن / برای ذهن‌های کنجکاو</span><span>متن‌باز · یادگیری با دیدن.</span></footer>
-  <script>
-    document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-      const root=document.documentElement;
-      const next=root.dataset.theme==='dark'?'light':'dark';
-      root.dataset.theme=next;
-      try { localStorage.setItem('learn.theme',next); } catch {}
-    });
-  </script>
 </body>
 </html>
