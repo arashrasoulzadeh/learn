@@ -136,6 +136,10 @@ jobs:
   theme-readability:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -145,11 +149,11 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Audit text contrast and theme persistence across all published lessons
-        run: npx playwright test --config playwright.readability.config.ts
+        run: npx playwright test --config playwright.readability.config.ts --shard=${{ matrix.shard }}/2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: theme-readability-visuals-${{ github.run_attempt }}
+          name: theme-readability-visuals-${{ matrix.shard }}-${{ github.run_attempt }}
           path: |
             qa-theme-visuals
             test-results

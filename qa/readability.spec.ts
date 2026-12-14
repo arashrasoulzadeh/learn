@@ -71,20 +71,24 @@ async function guide(page:Page,path:string,theme:Theme,device?:string){
 }
 
 for(const theme of themes){
-  // Discover the actual published routes instead of keeping a second curriculum list.
-  for(let group=0;group<6;group++){
-    test(theme+' contrast: published lessons '+(group*10+1)+'–'+(group*10+10),async({page})=>{
-      await configure(page,theme);
-      await page.goto('/learn/catalog/');
-      const routes=await page.locator('.lesson-card').evaluateAll(cards=>Array.from(new Set(cards.map(c=>c.getAttribute('href')!))).sort());
-      expect(routes).toHaveLength(60);
-      for(const path of routes.slice(group*10,group*10+10)){
-        await open(page,path,theme);
-        await audit(page,path,theme);
-        await screenshot(page,path,theme,'desktop','main');
-        await guide(page,path,theme,representative.includes(path)?'desktop':undefined);
-      }
-    });
+  // Discover actual published routes and check every lesson on both viewport sizes.
+  for(const mobile of [false,true]){
+    const device=mobile?'mobile':'desktop';
+    for(let group=0;group<6;group++){
+      test(theme+' '+device+' contrast: published lessons '+(group*10+1)+'–'+(group*10+10),async({page})=>{
+        await configure(page,theme,mobile);
+        await page.goto('/learn/catalog/');
+        const routes=await page.locator('.lesson-card').evaluateAll(cards=>Array.from(new Set(cards.map(c=>c.getAttribute('href')!))).sort());
+        expect(routes).toHaveLength(60);
+        for(const path of routes.slice(group*10,group*10+10)){
+          await open(page,path,theme);
+          await audit(page,path,theme);
+          if(mobile)expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),path+' horizontal overflow').toBeLessThanOrEqual(1);
+          await screenshot(page,path,theme,device,'main');
+          await guide(page,path,theme,representative.includes(path)?device:undefined);
+        }
+      });
+    }
   }
   for(const mobile of [false,true]){
     const device=mobile?'mobile':'desktop';
@@ -111,16 +115,7 @@ for(const theme of themes){
       }
     });
   }
-  test(theme+' mobile representative lesson and open guide',async({page})=>{
-    await configure(page,theme,true);
-    for(const path of representative){
-      await open(page,path,theme);
-      await audit(page,path,theme);
-      await screenshot(page,path,theme,'mobile','main');
-      await guide(page,path,theme,'mobile');
-      expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),path+' horizontal overflow').toBeLessThanOrEqual(1);
-    }
-  });
+
 }
 test('theme preference persists across learning, catalog and search; system default is respected',async({page})=>{
   await page.emulateMedia({colorScheme:'light'});
